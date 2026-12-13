@@ -27,17 +27,22 @@
       #gold-border { position: absolute; top: 36px; left: 36px; width: 1008px; height: 1848px; border: 2px solid rgba(217,178,111,0.55); border-radius: 26px; }
       #flash { position: absolute; inset: 0; background: #fff4da; opacity: 0; }
 
-      /* ---------- HOOK: cold open quote ---------- */
-      #hook-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,14,0.92) 0%, rgba(6,20,14,0.78) 32%, rgba(6,20,14,0.15) 48%, rgba(6,20,14,0) 60%); }
-      #hook .kicker { position: absolute; top: 320px; left: 0; width: 1080px; text-align: center; font: 600 30px/1.2 "Poppins"; letter-spacing: 8px; color: var(--gold); }
-      #hook .rule { position: absolute; top: 372px; left: 420px; width: 240px; height: 3px; background: var(--gold); }
-      #hook .q { position: absolute; top: 400px; left: 120px; width: 840px; text-align: center; font: 700 96px/1.08 "Playfair Display"; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
-      #hook .q span { display: inline-block; }
-      #hook .q .on { color: var(--gold-hi); }
-      #hook .by { position: absolute; top: 640px; left: 0; width: 1080px; text-align: center; font: 500 36px/1.3 "Poppins"; color: #efe3c7; }
+      /* ---------- INTRO: who is speaking (cold open) ---------- */
+      #intro { background: #0f2a1f; overflow: hidden; }
+      #intro-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #intro-glow { position: absolute; top: 360px; left: 140px; width: 800px; height: 700px; background: radial-gradient(ellipse at 50% 50%, rgba(244,220,166,0.38) 0%, rgba(244,220,166,0) 62%); }
+      #intro-arch { position: absolute; top: 385px; left: 250px; width: 580px; height: 615px; border: 3px solid var(--gold); border-radius: 290px 290px 24px 24px; box-shadow: 0 0 40px rgba(217,178,111,0.35), inset 0 0 60px rgba(0,0,0,0.2); background: linear-gradient(180deg, rgba(60,120,90,0.35), rgba(10,30,22,0.55)); }
+      #intro-photo { position: absolute; top: 362px; left: 304px; width: 472px; height: 640px; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45)); }
+      #intro-fade { position: absolute; top: 880px; left: 0; width: 1080px; height: 200px; background: linear-gradient(180deg, rgba(15,42,31,0) 0%, rgba(15,42,31,0.85) 70%, rgba(15,42,31,0.95) 100%); }
+      #intro .q { position: absolute; top: 292px; left: 120px; width: 840px; text-align: center; font: 700 50px/1.2 "Playfair Display"; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+      #intro .q span { display: inline-block; }
+      #intro .q .on { color: var(--gold-hi); }
+      #intro .name { position: absolute; top: 1012px; left: 120px; width: 840px; text-align: center; font: 700 60px/1.15 "Playfair Display"; }
+      #intro .rule { position: absolute; top: 1098px; left: 440px; width: 200px; height: 3px; background: var(--gold); }
+      #intro .title { position: absolute; top: 1116px; left: 120px; width: 840px; text-align: center; font: 500 30px/1.35 "Poppins"; color: #efe3c7; }
 
       /* ---------- OVERLAYS ---------- */
-      #bug { position: absolute; top: 300px; left: 740px; width: 140px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
+      #bug { position: absolute; top: 290px; left: 120px; width: 212px; height: 264px; object-fit: contain; transform-origin: 0% 0%; filter: drop-shadow(0 0 16px rgba(8,24,17,0.9)) drop-shadow(0 4px 10px rgba(0,0,0,0.55)); }
       #lower { position: absolute; top: 700px; left: 120px; width: 640px; height: 118px; border-radius: 18px; background: rgba(12,34,25,0.9); border: 2px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.45); overflow: hidden; }
       #lower .name { position: absolute; top: 16px; left: 112px; font: 700 42px/1.1 "Poppins"; color: #fff; }
       #lower .role { position: absolute; top: 68px; left: 112px; font: 500 28px/1.1 "Poppins"; letter-spacing: 3px; color: var(--gold-hi); }
@@ -68,13 +73,13 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52.65" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.53" data-width="1080" data-height="1920">
 
       <!-- FOOTAGE: camera picture + phone voice-over (synced, pauses removed, CapCut outro removed).
-           0-2.24 s is a cold open ("sangat hebat, sangat menarik"); cut points: 2.24, 5.54, 7.92, 32.57, 40.22, 43.07, 45.37 -->
+           0-3.12 s is a cold open ("...dalam tren ECRL, sangat hebat, sangat menarik") under the intro card; cut points: 3.12, 6.42, 8.80, 33.45, 41.10, 43.95, 46.25 -->
       <div id="cam">
         <div id="punch">
-          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.08,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.38,&quot;shadows&quot;:0.22,&quot;whites&quot;:-0.05,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.12,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.28,&quot;saturation&quot;:0.05},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:160,&quot;amount&quot;:0.06,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:40,&quot;amount&quot;:0.08,&quot;level&quot;:0}}}" id="interview" class="clip" src="assets/video/interview-final-edit.mp4" data-start="0" data-duration="47.82" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.08,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.38,&quot;shadows&quot;:0.22,&quot;whites&quot;:-0.05,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.12,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.28,&quot;saturation&quot;:0.05},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:160,&quot;amount&quot;:0.06,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:40,&quot;amount&quot;:0.08,&quot;level&quot;:0}}}" id="interview" class="clip" src="assets/video/interview-final-edit.mp4" data-start="0" data-duration="48.7" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
         </div>
         <div id="frame-grad"></div>
         <div id="gold-border"></div>
@@ -82,18 +87,10 @@
       </div>
 
       <!-- Logo bug -->
-      <img id="bug" class="clip" src="assets/img/logo.png" alt="Al-Ahmadi" data-start="2.4" data-duration="45.3" data-track-index="1" data-track-kind="graphics" />
-
-      <!-- Name label -->
-      <div id="lower" class="clip" data-start="2.6" data-duration="8" data-track-index="2" data-track-kind="graphics">
-        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="name">Dato' Darwis</div>
-        <div class="role">TESTIMONI PELANGGAN</div>
-        <div class="sweep"></div>
-      </div>
+      <img id="bug" class="clip" src="assets/img/logo-bug.png" alt="Al-Ahmadi" data-start="3.25" data-duration="45.38" data-track-index="1" data-track-kind="graphics" />
 
       <!-- CAPTIONS (auto, from the voice-over transcript; spelling corrected) -->
-      <div id="captions" class="clip" data-start="2.24" data-duration="45.58" data-track-index="3" data-track-kind="captions" data-layout-allow-overlap>
+      <div id="captions" class="clip" data-start="3.12" data-duration="45.58" data-track-index="3" data-track-kind="captions" data-layout-allow-overlap>
           <div class="cap" id="cap0"><span class="w" id="c0w0">Assalamualaikum</span> <span class="w" id="c0w1">warahmatullahi</span> <span class="w" id="c0w2">wabarakatuh.</span></div>
           <div class="cap" id="cap1"><span class="w" id="c1w0">Terima</span> <span class="w" id="c1w1">kasih,</span></div>
           <div class="cap" id="cap2"><span class="w" id="c2w0">saya</span> <span class="w" id="c2w1">ucapkan</span> <span class="w" id="c2w2">kepada</span></div>
@@ -129,17 +126,20 @@
           <div class="cap" id="cap32"><span class="w gold" id="c32w0">Firqah</span> <span class="w gold" id="c32w1">Ahmadi.</span></div>
       </div>
 
-      <!-- HOOK: cold open, quote lights up as it is spoken -->
-      <div id="hook" class="clip" data-start="0" data-duration="2.45" data-track-index="4" data-track-kind="graphics">
-        <div id="hook-dim"></div>
-        <div class="kicker">SELAWAT DALAM TREN ECRL</div>
+      <!-- INTRO (cold open 0-3.12 s): Dato' alone, name, and his quote lighting up as he says it -->
+      <div id="intro" class="clip" data-start="0" data-duration="3.12" data-track-index="4" data-track-kind="graphics">
+        <img id="intro-bg" src="assets/img/background.png" alt="" />
+        <div id="intro-glow"></div>
+        <div id="intro-arch"></div>
+        <img id="intro-photo" src="assets/img/dato-portrait.png" alt="Dato' Sri Darwis Abdul Razak" />
+        <div class="q">&ldquo;<span id="q1">Sangat</span> <span id="q2">hebat,</span> <span id="q3">sangat</span> <span id="q4">menarik!</span>&rdquo;</div>
+        <div class="name gold-text">Dato' Sri Darwis Abdul Razak</div>
         <div class="rule"></div>
-        <div class="q">&ldquo;<span id="q1">Sangat</span> <span id="q2">hebat,</span><br /><span id="q3">sangat</span> <span id="q4">menarik!</span>&rdquo;</div>
-        <div class="by">&mdash; Dato' Darwis</div>
+        <div class="title">Chief Executive Officer<br />Malaysia Rail Link Sdn Bhd (MRL)</div>
       </div>
 
       <!-- END CARD -->
-      <div id="endcard" class="clip" data-start="47.75" data-duration="4.9" data-track-index="5" data-track-kind="graphics">
+      <div id="endcard" class="clip" data-start="48.63" data-duration="4.9" data-track-index="5" data-track-kind="graphics">
         <img id="end-bg" src="assets/img/background.png" alt="" />
         <img id="end-logo" src="assets/img/logo.png" alt="Al-Ahmadi" />
         <div id="end-shine" data-layout-allow-overflow><div></div></div>
@@ -150,11 +150,10 @@
 
       <!-- SFX -->
       <audio id="sfx-impact" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.1" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.05" data-duration="2.2" data-track-index="12" data-volume="0.28" data-fade-out="0.6"></audio>
-      <audio id="sfx-pop" src="assets/sfx/pop.mp3" data-start="2.75" data-duration="0.72" data-track-index="11" data-volume="0.25"></audio>
-      <audio id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="47.70" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="48.50" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="sfx-chime" src="assets/sfx/chime.mp3" data-start="49.15" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.93" data-duration="2.2" data-track-index="12" data-volume="0.28" data-fade-out="0.6"></audio>
+      <audio id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="48.58" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="49.38" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-chime" src="assets/sfx/chime.mp3" data-start="50.03" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
     </div>
 
     <script>
@@ -162,48 +161,39 @@
       const tl = gsap.timeline({ paused: true });
 
       /* ---- Camera: punch-ins hide every pause cut ---- */
-      tl.set("#punch", { scale: 1.14 }, 0);
-      tl.to("#punch", { scale: 1.18, duration: 2.2, ease: "none" }, 0.02);
-      tl.set("#punch", { scale: 1.0 }, 2.24);
-      tl.to("#punch", { scale: 1.03, duration: 3.2, ease: "none" }, 2.26);
-      tl.set("#punch", { scale: 1.1 }, 5.54);
-      tl.set("#punch", { scale: 1.0 }, 7.92);
-      tl.to("#punch", { scale: 1.06, duration: 24.6, ease: "none" }, 7.94);
-      tl.set("#punch", { scale: 1.14 }, 32.57);
-      tl.set("#punch", { scale: 1.04 }, 40.22);
-      tl.set("#punch", { scale: 1.12 }, 43.07);
-      tl.set("#punch", { scale: 1.05 }, 45.37);
-      tl.to("#punch", { scale: 1.12, duration: 2.4, ease: "none" }, 45.39);
-      // flash-cut from cold open into the interview
-      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.24);
+      tl.set("#punch", { scale: 1.0 }, 0);
+      tl.to("#punch", { scale: 1.03, duration: 3.2, ease: "none" }, 3.14);
+      tl.set("#punch", { scale: 1.1 }, 6.42);
+      tl.set("#punch", { scale: 1.0 }, 8.80);
+      tl.to("#punch", { scale: 1.06, duration: 24.6, ease: "none" }, 8.82);
+      tl.set("#punch", { scale: 1.14 }, 33.45);
+      tl.set("#punch", { scale: 1.04 }, 41.10);
+      tl.set("#punch", { scale: 1.12 }, 43.95);
+      tl.set("#punch", { scale: 1.05 }, 46.25);
+      tl.to("#punch", { scale: 1.12, duration: 2.4, ease: "none" }, 46.27);
+      // flash-cut from the intro into the interview
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 3.12);
 
-      /* ---- HOOK 0–2.45 s: quote on screen at frame 0, words light up as spoken ---- */
-      tl.fromTo("#hook .q", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
-      tl.fromTo("#hook .rule", { scaleX: 0.3 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 0);
-      [["#q1", 0.05], ["#q2", 0.71], ["#q3", 1.39], ["#q4", 1.96]].forEach(([id, t]) => {
+      /* ---- INTRO 0–3.12 s: frame 0 already shows Dato' + name (thumbnail) ---- */
+      tl.fromTo("#intro-bg", { scale: 1.08, transformOrigin: "50% 100%" }, { scale: 1.0, duration: 3.2, ease: "power1.out" }, 0);
+      tl.fromTo("#intro-photo", { y: 50, scale: 0.96 }, { y: 0, scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.to("#intro-photo", { scale: 1.03, duration: 2.2, ease: "none" }, 0.9);
+      tl.fromTo("#intro-arch", { scale: 0.92, opacity: 0.5 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+      tl.fromTo("#intro-glow", { opacity: 0.4 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 0);
+      tl.fromTo("#intro .name", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+      tl.fromTo("#intro .title", { y: 16, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo("#intro .rule", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.1);
+      tl.fromTo("#intro .q", { y: -16, opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
+      [["#q1", 0.93], ["#q2", 1.59], ["#q3", 2.27], ["#q4", 2.84]].forEach(([id, t]) => {
         tl.set(id, { className: "on" }, t);
-        tl.fromTo(id, { scale: 1.18 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, t);
+        tl.fromTo(id, { scale: 1.2 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, t);
       });
-      tl.to(["#hook .kicker", "#hook .rule", "#hook .q", "#hook .by"], { y: -80, opacity: 0, duration: 0.22, ease: "power3.in", stagger: 0.02 }, 2.12);
-      tl.to("#hook-dim", { opacity: 0, duration: 0.2 }, 2.24);
+      tl.to(["#intro .q", "#intro .name", "#intro .rule", "#intro .title"], { y: -60, opacity: 0, duration: 0.18, ease: "power3.in", stagger: 0.015 }, 2.92);
+      tl.to("#intro-photo", { scale: 1.12, opacity: 0, duration: 0.2, ease: "power2.in" }, 2.92);
 
       /* ---- Logo bug ---- */
-      tl.fromTo("#bug", { y: -20, opacity: 0 }, { y: 0, opacity: 0.95, duration: 0.6, ease: "power3.out" }, 2.45);
-      tl.to("#bug", { opacity: 0, duration: 0.3 }, 47.35);
-
-      /* ---- Name label 2.6–10.6 s ---- */
-      tl.fromTo("#lower", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 2.65);
-      tl.fromTo("#lower .name", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 2.85);
-      tl.fromTo("#lower .role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 2.95);
-      tl.fromTo("#lower .sweep", { x: 0 }, { x: 900, duration: 1.1, ease: "power2.inOut" }, 3.4);
-      document.querySelectorAll("#lower .bars i").forEach((b, i) => {
-        tl.set(b, { scaleY: 0.3 }, 2.6);
-        for (let k = 0; k < 18; k++) {
-          const v = 0.25 + 0.75 * Math.abs(Math.sin(k * 1.7 + i * 2.3) * Math.cos(k * 0.6 + i));
-          tl.to(b, { scaleY: v, duration: 0.4, ease: "sine.inOut" }, 3.2 + k * 0.4);
-        }
-      });
-      tl.to("#lower", { x: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 10.15);
+      tl.fromTo("#bug", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 3.3);
+      tl.to("#bug", { opacity: 0, duration: 0.3 }, 48.23);
 
       /* ---- Captions: line in, each word pops gold-white as it is spoken ---- */
       function capLine(sel, start, end, times) {
@@ -215,42 +205,42 @@
         });
         tl.to(sel, { opacity: 0, duration: 0.08 }, end - 0.08);
       }
-      capLine("#cap0", 2.330, 3.730, [2.330, 2.710, 3.130]);
-      capLine("#cap1", 3.730, 4.430, [3.730, 4.000]);
-      capLine("#cap2", 4.430, 5.620, [4.430, 4.670, 5.030]);
-      capLine("#cap3", 5.620, 7.140, [5.620, 5.870]);
-      capLine("#cap4", 7.140, 8.800, [7.140, 7.380, 8.000]);
-      capLine("#cap5", 8.800, 10.440, [8.800, 9.600, 10.070]);
-      capLine("#cap6", 10.440, 11.920, [10.440, 10.630, 11.120, 11.510]);
-      capLine("#cap7", 11.920, 14.760, [11.920, 12.530, 13.680]);
-      capLine("#cap8", 14.760, 16.300, [14.760, 15.410, 15.490, 15.900]);
-      capLine("#cap9", 16.300, 17.640, [16.300, 16.960]);
-      capLine("#cap10", 17.640, 18.500, [17.640, 18.210]);
-      capLine("#cap11", 18.500, 19.960, [18.500, 18.700]);
-      capLine("#cap12", 19.960, 23.350, [19.960, 20.670, 21.360, 22.360]);
-      capLine("#cap13", 23.350, 23.930, [23.350, 23.450, 23.520]);
-      capLine("#cap14", 23.930, 24.840, [23.930, 24.250, 24.570]);
-      capLine("#cap15", 24.840, 25.520, [24.840, 25.020, 25.200]);
-      capLine("#cap16", 25.520, 26.840, [25.520, 26.600]);
-      capLine("#cap17", 26.840, 28.160, [26.840, 27.220, 27.540]);
-      capLine("#cap18", 28.160, 28.810, [28.160, 28.400]);
-      capLine("#cap19", 28.810, 30.080, [28.810, 28.920, 29.120, 29.670]);
-      capLine("#cap20", 30.080, 31.960, [30.080, 30.690, 30.850, 31.620]);
-      capLine("#cap21", 31.960, 32.930, [31.960, 32.620]);
-      capLine("#cap22", 32.930, 34.080, [32.930, 33.260, 33.750]);
-      capLine("#cap23", 34.080, 35.550, [34.080, 34.580, 35.070]);
-      capLine("#cap24", 35.550, 36.670, [35.550, 35.730, 36.000]);
-      capLine("#cap25", 36.670, 38.030, [36.670, 36.940, 37.260, 37.645]);
-      capLine("#cap26", 38.030, 38.700, [38.030, 38.340]);
-      capLine("#cap27", 38.700, 40.390, [38.700, 38.940, 39.480, 39.720]);
-      capLine("#cap28", 40.390, 42.730, [40.390, 40.680, 41.750, 42.140]);
-      capLine("#cap29", 42.730, 44.000, [42.730, 43.660]);
-      capLine("#cap30", 44.000, 45.520, [44.000, 44.320, 44.800]);
-      capLine("#cap31", 45.520, 46.120, [45.520, 45.760]);
-      capLine("#cap32", 46.120, 47.560, [46.120, 46.480]);
+      capLine("#cap0", 3.210, 4.610, [3.210, 3.590, 4.010]);
+      capLine("#cap1", 4.610, 5.310, [4.610, 4.880]);
+      capLine("#cap2", 5.310, 6.500, [5.310, 5.550, 5.910]);
+      capLine("#cap3", 6.500, 8.020, [6.500, 6.750]);
+      capLine("#cap4", 8.020, 9.680, [8.020, 8.260, 8.880]);
+      capLine("#cap5", 9.680, 11.320, [9.680, 10.480, 10.950]);
+      capLine("#cap6", 11.320, 12.800, [11.320, 11.510, 12.000, 12.390]);
+      capLine("#cap7", 12.800, 15.640, [12.800, 13.410, 14.560]);
+      capLine("#cap8", 15.640, 17.180, [15.640, 16.290, 16.370, 16.780]);
+      capLine("#cap9", 17.180, 18.520, [17.180, 17.840]);
+      capLine("#cap10", 18.520, 19.380, [18.520, 19.090]);
+      capLine("#cap11", 19.380, 20.840, [19.380, 19.580]);
+      capLine("#cap12", 20.840, 24.230, [20.840, 21.550, 22.240, 23.240]);
+      capLine("#cap13", 24.230, 24.810, [24.230, 24.330, 24.400]);
+      capLine("#cap14", 24.810, 25.720, [24.810, 25.130, 25.450]);
+      capLine("#cap15", 25.720, 26.400, [25.720, 25.900, 26.080]);
+      capLine("#cap16", 26.400, 27.720, [26.400, 27.480]);
+      capLine("#cap17", 27.720, 29.040, [27.720, 28.100, 28.420]);
+      capLine("#cap18", 29.040, 29.690, [29.040, 29.280]);
+      capLine("#cap19", 29.690, 30.960, [29.690, 29.800, 30.000, 30.550]);
+      capLine("#cap20", 30.960, 32.840, [30.960, 31.570, 31.730, 32.500]);
+      capLine("#cap21", 32.840, 33.810, [32.840, 33.500]);
+      capLine("#cap22", 33.810, 34.960, [33.810, 34.140, 34.630]);
+      capLine("#cap23", 34.960, 36.430, [34.960, 35.460, 35.950]);
+      capLine("#cap24", 36.430, 37.550, [36.430, 36.610, 36.880]);
+      capLine("#cap25", 37.550, 38.910, [37.550, 37.820, 38.140, 38.525]);
+      capLine("#cap26", 38.910, 39.580, [38.910, 39.220]);
+      capLine("#cap27", 39.580, 41.270, [39.580, 39.820, 40.360, 40.600]);
+      capLine("#cap28", 41.270, 43.610, [41.270, 41.560, 42.630, 43.020]);
+      capLine("#cap29", 43.610, 44.880, [43.610, 44.540]);
+      capLine("#cap30", 44.880, 46.400, [44.880, 45.200, 45.680]);
+      capLine("#cap31", 46.400, 47.000, [46.400, 46.640]);
+      capLine("#cap32", 47.000, 48.440, [47.000, 47.360]);
 
       /* ---- END CARD ---- */
-      const E = 47.75;
+      const E = 48.63;
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, E);
       tl.fromTo("#end-bg", { scale: 1.06, transformOrigin: "50% 100%" }, { scale: 1.0, duration: 4.9, ease: "power1.out" }, E);
       tl.fromTo("#end-logo", { scale: 0.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, E + 0.3);
