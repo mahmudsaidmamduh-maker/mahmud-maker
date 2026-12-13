@@ -1,96 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ms" data-resolution="portrait">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
     <script src="assets/js/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0f2a1f; }
       body { font-family: "Poppins", sans-serif; color: #f6ecd6; }
-      :root {
-        --gold: #d9b26f;
-        --gold-hi: #f4dca6;
-        --gold-lo: #9a7135;
-        --green: #1f4634;
-        --green-dk: #0f2a1f;
-      }
+      :root { --gold: #d9b26f; --gold-hi: #f4dca6; --gold-lo: #9a7135; }
       .gold-text {
         background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%);
         -webkit-background-clip: text; background-clip: text; color: transparent;
       }
-      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #vignette {
-        position: absolute; inset: 0;
-        background: radial-gradient(ellipse 80% 65% at 50% 45%, rgba(0,0,0,0) 40%, rgba(5,18,12,0.75) 100%);
-      }
-      .layer { position: absolute; inset: 0; }
 
-      /* ---------- HOOK ---------- */
-      #hook { background: radial-gradient(ellipse at 50% 42%, #24503b 0%, #0c2219 75%); }
-      #hook .kicker {
-        position: absolute; top: 560px; left: 0; width: 1080px; text-align: center;
-        font: 600 34px/1 "Poppins"; letter-spacing: 14px; color: var(--gold);
-      }
-      #hook .rule { position: absolute; top: 625px; left: 390px; width: 300px; height: 3px; background: var(--gold); transform-origin: 50% 50%; }
-      #hook .l1, #hook .l2 { position: absolute; left: 0; width: 1080px; text-align: center; }
-      #hook .l1 { top: 680px; font: 700 96px/1.05 "Poppins"; color: #fff; }
-      #hook .l2 { top: 800px; font: 700 104px/1.05 "Playfair Display"; }
-      #hook .sub { position: absolute; top: 960px; left: 0; width: 1080px; text-align: center; font: 400 38px/1.3 "Poppins"; color: #e9dcc0; }
-      #hook .flash { position: absolute; inset: 0; background: #fff6df; }
-
-      /* ---------- MAIN ---------- */
-      #badge { position: absolute; top: 300px; left: 470px; width: 140px; height: 120px; object-fit: contain; }
-      #card {
-        position: absolute; top: 445px; left: 150px; width: 780px; height: 760px;
-        border-radius: 28px; overflow: hidden;
-        box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 3px var(--gold);
-      }
-      #card-inner {
+      /* ---------- FOOTAGE ---------- */
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      #punch { position: absolute; inset: 0; transform-origin: 50% 32%; }
+      #interview { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #frame-grad {
         position: absolute; inset: 0;
         background:
-          radial-gradient(circle at 50% 40%, rgba(217,178,111,0.18), rgba(0,0,0,0) 60%),
-          linear-gradient(160deg, #1c3d2e, #0d2018);
+          linear-gradient(180deg, rgba(8,24,17,0.55) 0%, rgba(8,24,17,0) 14%),
+          linear-gradient(0deg, rgba(8,24,17,0.80) 0%, rgba(8,24,17,0) 34%);
       }
-      #ph-play {
-        position: absolute; top: 250px; left: 330px; width: 120px; height: 120px; border-radius: 50%;
-        border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center;
-      }
-      #ph-play div { width: 0; height: 0; border-left: 38px solid var(--gold); border-top: 24px solid transparent; border-bottom: 24px solid transparent; margin-left: 10px; }
-      #ph-title { position: absolute; top: 410px; left: 0; width: 780px; text-align: center; font: 700 44px/1.2 "Poppins"; letter-spacing: 4px; color: var(--gold-hi); }
-      #ph-note { position: absolute; top: 475px; left: 90px; width: 600px; text-align: center; font: 400 30px/1.35 "Poppins"; color: #cdbf9f; }
-      #card-shine { position: absolute; top: -20%; left: -60%; width: 40%; height: 140%; }
-      #card-shine .beam {
-        position: absolute; inset: 0;
-        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,240,200,0.22) 50%, rgba(255,255,255,0) 100%);
-        transform: rotate(8deg);
-      }
-      #quote-mark { position: absolute; top: 395px; left: 120px; font: 700 180px/1 "Playfair Display"; }
+      #gold-border { position: absolute; top: 36px; left: 36px; width: 1008px; height: 1848px; border: 2px solid rgba(217,178,111,0.55); border-radius: 26px; }
 
-      #lower {
-        position: absolute; top: 1110px; left: 190px; width: 700px; height: 118px;
-        border-radius: 18px; background: rgba(12,34,25,0.92); border: 2px solid var(--gold);
-        box-shadow: 0 14px 40px rgba(0,0,0,0.45); overflow: hidden;
-      }
-      #lower .name { position: absolute; top: 16px; left: 120px; font: 700 42px/1.1 "Poppins"; color: #fff; }
-      #lower .role { position: absolute; top: 68px; left: 120px; font: 500 28px/1.1 "Poppins"; letter-spacing: 3px; color: var(--gold); }
-      #lower .bars { position: absolute; top: 34px; left: 32px; width: 64px; height: 50px; }
+      /* ---------- HOOK (over the footage) ---------- */
+      #hook-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,14,0.92) 0%, rgba(6,20,14,0.78) 30%, rgba(6,20,14,0.15) 47%, rgba(6,20,14,0) 60%); }
+      #hook .kicker { position: absolute; top: 330px; left: 0; width: 1080px; text-align: center; font: 600 32px/1 "Poppins"; letter-spacing: 14px; color: var(--gold); }
+      #hook .rule { position: absolute; top: 382px; left: 420px; width: 240px; height: 3px; background: var(--gold); }
+      #hook .l1 { position: absolute; top: 410px; left: 0; width: 1080px; text-align: center; font: 700 88px/1.05 "Poppins"; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+      #hook .l2 { position: absolute; top: 512px; left: 0; width: 1080px; text-align: center; font: 700 104px/1.05 "Playfair Display"; }
+      #hook .sub { position: absolute; top: 645px; left: 0; width: 1080px; text-align: center; font: 500 36px/1.3 "Poppins"; color: #efe3c7; }
+
+      /* ---------- OVERLAYS ---------- */
+      #bug { position: absolute; top: 300px; left: 740px; width: 140px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
+      #lower { position: absolute; top: 700px; left: 120px; width: 640px; height: 118px; border-radius: 18px; background: rgba(12,34,25,0.9); border: 2px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.45); overflow: hidden; }
+      #lower .name { position: absolute; top: 16px; left: 112px; font: 700 42px/1.1 "Poppins"; color: #fff; }
+      #lower .role { position: absolute; top: 68px; left: 112px; font: 500 28px/1.1 "Poppins"; letter-spacing: 3px; color: var(--gold-hi); }
+      #lower .bars { position: absolute; top: 34px; left: 30px; width: 64px; height: 50px; }
       #lower .bars i { position: absolute; bottom: 0; width: 9px; height: 50px; border-radius: 5px; background: var(--gold); transform-origin: 50% 100%; }
       #lower .bars i:nth-child(1) { left: 0; } #lower .bars i:nth-child(2) { left: 14px; }
       #lower .bars i:nth-child(3) { left: 28px; } #lower .bars i:nth-child(4) { left: 42px; }
       #lower .bars i:nth-child(5) { left: 56px; }
-
-      #progress { position: absolute; top: 1240px; left: 190px; width: 700px; height: 4px; border-radius: 2px; background: rgba(217,178,111,0.25); }
-      #progress div { width: 700px; height: 4px; border-radius: 2px; background: var(--gold); transform-origin: 0 50%; }
-
-      .dust { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 14px 4px rgba(244,220,166,0.6); }
+      #lower .sweep { position: absolute; top: 0; left: -200px; width: 160px; height: 118px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,240,200,0.25), rgba(255,255,255,0)); }
 
       /* ---------- END CARD ---------- */
+      #endcard { background: #0f2a1f; }
+      #end-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #end-logo { position: absolute; top: 330px; left: 240px; width: 600px; height: 520px; object-fit: contain; }
-      #end-shine {
-        position: absolute; top: 330px; left: 240px; width: 600px; height: 520px; overflow: hidden;
-        -webkit-mask: url(assets/img/logo.png) center / contain no-repeat; mask: url(assets/img/logo.png) center / contain no-repeat;
-      }
+      #end-shine { position: absolute; top: 330px; left: 240px; width: 600px; height: 520px; overflow: hidden;
+        -webkit-mask: url(assets/img/logo.png) center / contain no-repeat; mask: url(assets/img/logo.png) center / contain no-repeat; }
       #end-shine div { position: absolute; top: 0; left: -300px; width: 220px; height: 520px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,250,230,0.85), rgba(255,255,255,0)); }
       #end-cta { position: absolute; top: 905px; left: 0; width: 1080px; text-align: center; font: 700 70px/1.15 "Playfair Display"; }
       #end-sub { position: absolute; top: 1010px; left: 0; width: 1080px; text-align: center; font: 500 34px/1.35 "Poppins"; color: #efe3c7; }
@@ -99,128 +60,107 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-xt0f" id="root" data-composition-id="main" data-start="0" data-duration="52.8" data-width="1080" data-height="1920">
 
-      <!-- Background (whole film) -->
-      <div id="bgwrap" class="clip" data-start="0" data-duration="52" data-track-index="0" data-layout-allow-overflow>
-        <img id="bg" src="assets/img/background.png" alt="" />
-        <div id="vignette"></div>
-        <div class="dust" style="left:140px;top:1500px"></div>
-        <div class="dust" style="left:300px;top:1650px"></div>
-        <div class="dust" style="left:520px;top:1580px"></div>
-        <div class="dust" style="left:760px;top:1700px"></div>
-        <div class="dust" style="left:920px;top:1520px"></div>
-        <div class="dust" style="left:640px;top:1800px"></div>
+      <!-- FOOTAGE: interview, pauses removed, CapCut outro removed (edited in assets/video/interview-edit.mp4).
+           Cut points (jump cuts hidden by punch-ins): 40.40, 43.25, 45.55 -->
+      <div data-hf-id="hf-ftaq" id="cam">
+        <div data-hf-id="hf-j5yb" id="punch">
+          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.08,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.38,&quot;shadows&quot;:0.22,&quot;whites&quot;:-0.05,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.12,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.28,&quot;saturation&quot;:0.05},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:160,&quot;amount&quot;:0.06,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:40,&quot;amount&quot;:0.08,&quot;level&quot;:0}}}" data-hf-id="hf-u0k1" id="interview" class="clip" src="assets/video/interview-edit.mp4" data-start="0" data-duration="48" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        </div>
+        <div data-hf-id="hf-d5qd" id="frame-grad"></div>
+        <div data-hf-id="hf-7oxe" id="gold-border"></div>
       </div>
 
-      <!-- MAIN: testimonial (video slot + lower third) -->
-      <div id="main" class="clip" data-start="3" data-duration="44.6" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
-        <img id="badge" src="assets/img/logo.png" alt="Al-Ahmadi" />
-        <div id="card" data-layout-allow-overflow>
-          <div id="card-inner">
-            <!-- VIDEO SLOT: replace this placeholder with the raw video once it is available -->
-            <div id="ph-play"><div></div></div>
-            <div id="ph-title">VIDEO UTAMA</div>
-            <div id="ph-note">Klip IMG_7797 akan diletak di sini selepas fail compressed diterima</div>
-          </div>
-          <div id="card-shine"><div class="beam"></div></div>
-        </div>
-        <div id="quote-mark" class="gold-text">&ldquo;</div>
-        <div id="lower">
-          <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="name">Dato' Darwis</div>
-          <div class="role">TESTIMONI PELANGGAN</div>
-        </div>
-        <div id="progress"><div></div></div>
+      <!-- Logo bug -->
+      <img data-hf-id="hf-6j64" id="bug" class="clip" src="assets/img/logo.png" alt="Al-Ahmadi" data-start="3.2" data-duration="44.4" data-track-index="1" data-track-kind="graphics">
+
+      <!-- Lower third -->
+      <div data-hf-id="hf-utna" id="lower" class="clip" data-start="3.6" data-duration="9" data-track-index="2" data-track-kind="graphics">
+        <div data-hf-id="hf-umx2" class="bars"><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-ylp6"></i><i data-hf-id="hf-0l8b"></i></div>
+        <div data-hf-id="hf-nbh4" class="name">Dato' Darwis</div>
+        <div data-hf-id="hf-x79d" class="role">TESTIMONI PELANGGAN</div>
+        <div data-hf-id="hf-azqg" class="sweep"></div>
+      </div>
+
+      <!-- HOOK: first 3 s, over the moving footage -->
+      <div data-hf-id="hf-p6tc" id="hook" class="clip" data-start="0" data-duration="3.2" data-track-index="3" data-track-kind="graphics">
+        <div data-hf-id="hf-fl5x" id="hook-dim"></div>
+        <div data-hf-id="hf-jwm3" class="kicker">TESTIMONI</div>
+        <div data-hf-id="hf-a46i" class="rule"></div>
+        <div data-hf-id="hf-w00q" class="l1">Apa kata</div>
+        <div data-hf-id="hf-9k5y" class="l2 gold-text">Dato' Darwis?</div>
+        <div data-hf-id="hf-0mva" class="sub">tentang Firqah Al-Ahmadi</div>
       </div>
 
       <!-- END CARD -->
-      <div id="endcard" class="clip" data-start="47.2" data-duration="4.8" data-track-index="1" data-track-kind="graphics">
-        <img id="end-logo" src="assets/img/logo.png" alt="Al-Ahmadi" />
-        <div id="end-shine" data-layout-allow-overflow><div></div></div>
-        <div id="end-cta" class="gold-text">Tempah Sekarang</div>
-        <div id="end-sub">Firqah Al-Ahmadi &middot; @firqah.ahmadi</div>
-        <div id="end-arrow"><div></div></div>
+      <div data-hf-id="hf-sjgj" id="endcard" class="clip" data-start="47.9" data-duration="4.9" data-track-index="4" data-track-kind="graphics">
+        <img data-hf-id="hf-htbw" id="end-bg" src="assets/img/background.png" alt="">
+        <img data-hf-id="hf-s25j" id="end-logo" src="assets/img/logo.png" alt="Al-Ahmadi">
+        <div data-hf-id="hf-fz05" id="end-shine" data-layout-allow-overflow=""><div data-hf-id="hf-yeow"></div></div>
+        <div data-hf-id="hf-hdh5" id="end-cta" class="gold-text">Tempah Sekarang</div>
+        <div data-hf-id="hf-qe8y" id="end-sub">Firqah Al-Ahmadi · @firqah.ahmadi</div>
+        <div data-hf-id="hf-9ijs" id="end-arrow"><div data-hf-id="hf-y7yw"></div></div>
       </div>
 
-      <!-- HOOK (first 3 s, on top) -->
-      <div id="hook" class="clip" data-start="0" data-duration="3.3" data-track-index="2" data-track-kind="graphics">
-        <div class="kicker">TESTIMONI</div>
-        <div class="rule"></div>
-        <div class="l1">Apa kata</div>
-        <div class="l2 gold-text">Dato' Darwis?</div>
-        <div class="sub">tentang Firqah Al-Ahmadi</div>
-        <div class="flash"></div>
-      </div>
-
-      <!-- AUDIO -->
-      <audio id="voice" src="assets/audio/voiceover-clean.m4a" data-start="0.4" data-duration="47.1" data-track-index="10" data-volume="1"></audio>
-      <audio id="sfx-impact" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.1" data-track-index="11" data-volume="0.5"></audio>
-      <audio id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.75" data-duration="3" data-track-index="12" data-fade-out="0.8" data-volume="0.35"></audio>
-      <audio id="sfx-pop" src="assets/sfx/pop.mp3" data-start="3.93" data-duration="0.72" data-track-index="11" data-volume="0.3"></audio>
-      <audio id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="47.15" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
-      <audio id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="47.85" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
-      <audio id="sfx-chime" src="assets/sfx/chime.mp3" data-start="48.6" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
+      <!-- SFX -->
+      <audio data-hf-id="hf-enp3" id="sfx-impact" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.1" data-track-index="11" data-volume="0.4"></audio>
+      <audio data-hf-id="hf-1a3s" id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.75" data-duration="3" data-track-index="12" data-volume="0.3" data-fade-out="0.8"></audio>
+      <audio data-hf-id="hf-fi87" id="sfx-pop" src="assets/sfx/pop.mp3" data-start="3.75" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
+      <audio data-hf-id="hf-h7fk" id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="47.85" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-nrvy" id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="48.65" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
+      <audio data-hf-id="hf-4twx" id="sfx-chime" src="assets/sfx/chime.mp3" data-start="49.3" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
-      /* ---- Background: slow push-in + rising gold dust (deterministic) ---- */
-      tl.fromTo("#bg", { scale: 1.0, transformOrigin: "50% 100%" }, { scale: 1.08, duration: 52, ease: "none" }, 0);
-      document.querySelectorAll(".dust").forEach((el, i) => {
-        tl.fromTo(el, { y: 0, opacity: 0 }, { y: -900 - i * 60, opacity: 0.9, duration: 9 + i, ease: "sine.inOut", repeat: 4, yoyo: false }, i * 1.3);
-      });
+      /* ---- Camera: slow push, punch-ins on each pause cut ---- */
+      tl.fromTo("#punch", { scale: 1.0 }, { scale: 1.06, duration: 40.4, ease: "none" }, 0);
+      tl.set("#punch", { scale: 1.16 }, 40.4);
+      tl.set("#punch", { scale: 1.04 }, 43.25);
+      tl.set("#punch", { scale: 1.12 }, 45.55);
+      tl.to("#punch", { scale: 1.16, duration: 2.3, ease: "none" }, 45.6);
 
-      /* ---- HOOK 0–3.3 s: on-screen at frame 0, punch-in ---- */
-      tl.set("#hook .flash", { opacity: 0 }, 0);
-      tl.fromTo("#hook .flash", { opacity: 0.35 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.12);
-      tl.fromTo("#hook .l2", { scale: 1.18, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
-      tl.fromTo("#hook .l1", { y: -25, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
-      tl.fromTo("#hook .kicker", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.1);
-      tl.fromTo("#hook .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.15);
-      tl.fromTo("#hook .sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.45);
-      tl.to("#hook .l2", { scale: 1.06, duration: 2.2, ease: "none" }, 0.55);
-      // exit: wipe up
-      tl.to(["#hook .kicker", "#hook .rule", "#hook .l1", "#hook .l2", "#hook .sub"], { y: -120, opacity: 0, duration: 0.4, ease: "power3.in", stagger: 0.03 }, 2.8);
-      tl.to("#hook", { opacity: 0, duration: 0.25 }, 3.0);
+      /* ---- HOOK 0–3.2 s (frame 0 = readable thumbnail) ---- */
+      tl.fromTo("#hook .l2", { scale: 1.15 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hook .l1", { y: -20, opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo("#hook .kicker", { scale: 1.2, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#hook .rule", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0);
+      tl.fromTo("#hook .sub", { y: 24, opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.to("#hook .l2", { scale: 1.05, duration: 2.1, ease: "none" }, 0.55);
+      tl.to(["#hook .kicker", "#hook .rule", "#hook .l1", "#hook .l2", "#hook .sub"], { y: -100, opacity: 0, duration: 0.35, ease: "power3.in", stagger: 0.03 }, 2.7);
+      tl.to("#hook-dim", { opacity: 0, duration: 0.45, ease: "power2.out" }, 2.75);
 
-      /* ---- MAIN 3–47.6 s (local scene time = root time - 3) ---- */
-      const M = 3;
-      tl.fromTo("#badge", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, M + 0.1);
-      tl.fromTo("#card", { scale: 0.86, y: 60, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.8, ease: "expo.out" }, M);
-      tl.fromTo("#card-inner", { scale: 1.0 }, { scale: 1.1, duration: 44, ease: "none" }, M);
-      tl.fromTo("#quote-mark", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, M + 0.5);
-      tl.fromTo("#lower", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, M + 0.9);
-      tl.fromTo("#lower .name", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, M + 1.1);
-      tl.fromTo("#lower .role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, M + 1.2);
-      tl.fromTo("#progress div", { scaleX: 0 }, { scaleX: 1, duration: 44.2, ease: "none" }, M + 0.2);
-      // card shine sweeps every 8 s
-      for (let t = M + 1.2; t < 46; t += 8) {
-        tl.fromTo("#card-shine", { x: 0 }, { x: 1500, duration: 1.4, ease: "power2.inOut", immediateRender: false }, t);
-      }
-      // "speaking" bars: deterministic pseudo-levels
-      const bars = document.querySelectorAll("#lower .bars i");
-      bars.forEach((b, i) => {
-        tl.set(b, { scaleY: 0.3 }, M);
-        for (let k = 0; k < 110; k++) {
+      /* ---- Logo bug ---- */
+      tl.fromTo("#bug", { y: -20, opacity: 0 }, { y: 0, opacity: 0.95, duration: 0.6, ease: "power3.out" }, 3.25);
+      tl.to("#bug", { opacity: 0, duration: 0.3 }, 47.25);
+
+      /* ---- Lower third 3.6–12.6 s ---- */
+      tl.fromTo("#lower", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 3.65);
+      tl.fromTo("#lower .name", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.85);
+      tl.fromTo("#lower .role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.95);
+      tl.fromTo("#lower .sweep", { x: 0 }, { x: 900, duration: 1.1, ease: "power2.inOut" }, 4.4);
+      document.querySelectorAll("#lower .bars i").forEach((b, i) => {
+        tl.set(b, { scaleY: 0.3 }, 3.6);
+        for (let k = 0; k < 20; k++) {
           const v = 0.25 + 0.75 * Math.abs(Math.sin(k * 1.7 + i * 2.3) * Math.cos(k * 0.6 + i));
-          tl.to(b, { scaleY: v, duration: 0.4, ease: "sine.inOut" }, M + 1 + k * 0.4);
+          tl.to(b, { scaleY: v, duration: 0.4, ease: "sine.inOut" }, 4.2 + k * 0.4);
         }
       });
-      // main exit
-      tl.to(["#badge", "#quote-mark", "#lower", "#progress"], { opacity: 0, y: -40, duration: 0.4, ease: "power2.in", stagger: 0.04 }, 46.9);
-      tl.to("#card", { scale: 0.9, opacity: 0, duration: 0.5, ease: "power2.in" }, 46.95);
+      tl.to("#lower", { x: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 12.15);
 
-      /* ---- END CARD 47.2–52 s ---- */
-      const E = 47.2;
-      tl.fromTo("#end-logo", { scale: 0.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, E + 0.1);
-      tl.fromTo("#end-shine div", { x: 0 }, { x: 1200, duration: 1.1, ease: "power2.inOut" }, E + 0.7);
-      tl.fromTo("#end-cta", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, E + 1.3);
-      tl.fromTo("#end-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, E + 1.55);
-      tl.fromTo("#end-arrow", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, E + 1.9);
-      tl.to("#end-arrow", { y: 18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 4 }, E + 2.3);
+      /* ---- END CARD 47.9–52.8 s ---- */
+      const E = 47.9;
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, E);
+      tl.fromTo("#end-bg", { scale: 1.06, transformOrigin: "50% 100%" }, { scale: 1.0, duration: 4.9, ease: "power1.out" }, E);
+      tl.fromTo("#end-logo", { scale: 0.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, E + 0.3);
+      tl.fromTo("#end-shine div", { x: 0 }, { x: 1200, duration: 1.1, ease: "power2.inOut" }, E + 0.8);
+      tl.fromTo("#end-cta", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, E + 1.4);
+      tl.fromTo("#end-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, E + 1.65);
+      tl.fromTo("#end-arrow", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, E + 2.0);
+      tl.to("#end-arrow", { y: 18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, E + 2.4);
 
       window.__timelines["main"] = tl;
     </script>
