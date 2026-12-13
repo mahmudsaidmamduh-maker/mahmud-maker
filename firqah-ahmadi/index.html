@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ms" data-resolution="portrait">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1080, height=1920">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/js/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -16,7 +16,7 @@
 
       /* ---------- FOOTAGE ---------- */
       #cam { position: absolute; inset: 0; overflow: hidden; }
-      #punch { position: absolute; inset: 0; transform-origin: 50% 32%; }
+      #punch { position: absolute; inset: 0; transform-origin: 50% 40%; }
       #interview { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
       #frame-grad {
         position: absolute; inset: 0;
@@ -25,14 +25,16 @@
           linear-gradient(0deg, rgba(8,24,17,0.80) 0%, rgba(8,24,17,0) 34%);
       }
       #gold-border { position: absolute; top: 36px; left: 36px; width: 1008px; height: 1848px; border: 2px solid rgba(217,178,111,0.55); border-radius: 26px; }
+      #flash { position: absolute; inset: 0; background: #fff4da; opacity: 0; }
 
-      /* ---------- HOOK (over the footage) ---------- */
-      #hook-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,14,0.92) 0%, rgba(6,20,14,0.78) 30%, rgba(6,20,14,0.15) 47%, rgba(6,20,14,0) 60%); }
-      #hook .kicker { position: absolute; top: 330px; left: 0; width: 1080px; text-align: center; font: 600 32px/1 "Poppins"; letter-spacing: 14px; color: var(--gold); }
-      #hook .rule { position: absolute; top: 382px; left: 420px; width: 240px; height: 3px; background: var(--gold); }
-      #hook .l1 { position: absolute; top: 410px; left: 0; width: 1080px; text-align: center; font: 700 88px/1.05 "Poppins"; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
-      #hook .l2 { position: absolute; top: 512px; left: 0; width: 1080px; text-align: center; font: 700 104px/1.05 "Playfair Display"; }
-      #hook .sub { position: absolute; top: 645px; left: 0; width: 1080px; text-align: center; font: 500 36px/1.3 "Poppins"; color: #efe3c7; }
+      /* ---------- HOOK: cold open quote ---------- */
+      #hook-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,14,0.92) 0%, rgba(6,20,14,0.78) 32%, rgba(6,20,14,0.15) 48%, rgba(6,20,14,0) 60%); }
+      #hook .kicker { position: absolute; top: 320px; left: 0; width: 1080px; text-align: center; font: 600 30px/1.2 "Poppins"; letter-spacing: 8px; color: var(--gold); }
+      #hook .rule { position: absolute; top: 372px; left: 420px; width: 240px; height: 3px; background: var(--gold); }
+      #hook .q { position: absolute; top: 400px; left: 120px; width: 840px; text-align: center; font: 700 96px/1.08 "Playfair Display"; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+      #hook .q span { display: inline-block; }
+      #hook .q .on { color: var(--gold-hi); }
+      #hook .by { position: absolute; top: 640px; left: 0; width: 1080px; text-align: center; font: 500 36px/1.3 "Poppins"; color: #efe3c7; }
 
       /* ---------- OVERLAYS ---------- */
       #bug { position: absolute; top: 300px; left: 740px; width: 140px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); }
@@ -45,6 +47,12 @@
       #lower .bars i:nth-child(3) { left: 28px; } #lower .bars i:nth-child(4) { left: 42px; }
       #lower .bars i:nth-child(5) { left: 56px; }
       #lower .sweep { position: absolute; top: 0; left: -200px; width: 160px; height: 118px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,240,200,0.25), rgba(255,255,255,0)); }
+
+      /* ---------- CAPTIONS ---------- */
+      .cap { position: absolute; top: 1330px; left: 120px; width: 768px; text-align: center; font: 800 56px/1.18 "Poppins"; color: #fff;
+        -webkit-text-stroke: 10px #0b1f16; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.55); opacity: 0; }
+      .cap .w { display: inline-block; transform-origin: 50% 80%; }
+      .cap .w.gold { color: var(--gold-hi); }
 
       /* ---------- END CARD ---------- */
       #endcard { background: #0f2a1f; }
@@ -60,99 +68,189 @@
     </style>
   </head>
   <body>
-    <div data-hf-id="hf-xt0f" id="root" data-composition-id="main" data-start="0" data-duration="52.8" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.65" data-width="1080" data-height="1920">
 
-      <!-- FOOTAGE: interview, pauses removed, CapCut outro removed (edited in assets/video/interview-edit.mp4).
-           Cut points (jump cuts hidden by punch-ins): 40.40, 43.25, 45.55 -->
-      <div data-hf-id="hf-ftaq" id="cam">
-        <div data-hf-id="hf-j5yb" id="punch">
-          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.08,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.38,&quot;shadows&quot;:0.22,&quot;whites&quot;:-0.05,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.12,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.28,&quot;saturation&quot;:0.05},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:160,&quot;amount&quot;:0.06,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:40,&quot;amount&quot;:0.08,&quot;level&quot;:0}}}" data-hf-id="hf-u0k1" id="interview" class="clip" src="assets/video/interview-edit.mp4" data-start="0" data-duration="48" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      <!-- FOOTAGE: camera picture + phone voice-over (synced, pauses removed, CapCut outro removed).
+           0-2.24 s is a cold open ("sangat hebat, sangat menarik"); cut points: 2.24, 5.54, 7.92, 32.57, 40.22, 43.07, 45.37 -->
+      <div id="cam">
+        <div id="punch">
+          <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0.08,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.38,&quot;shadows&quot;:0.22,&quot;whites&quot;:-0.05,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.12,&quot;tint&quot;:0.02,&quot;vibrance&quot;:0.28,&quot;saturation&quot;:0.05},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:160,&quot;amount&quot;:0.06,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:40,&quot;amount&quot;:0.08,&quot;level&quot;:0}}}" id="interview" class="clip" src="assets/video/interview-final-edit.mp4" data-start="0" data-duration="47.82" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
         </div>
-        <div data-hf-id="hf-d5qd" id="frame-grad"></div>
-        <div data-hf-id="hf-7oxe" id="gold-border"></div>
+        <div id="frame-grad"></div>
+        <div id="gold-border"></div>
+        <div id="flash"></div>
       </div>
 
       <!-- Logo bug -->
-      <img data-hf-id="hf-6j64" id="bug" class="clip" src="assets/img/logo.png" alt="Al-Ahmadi" data-start="3.2" data-duration="44.4" data-track-index="1" data-track-kind="graphics">
+      <img id="bug" class="clip" src="assets/img/logo.png" alt="Al-Ahmadi" data-start="2.4" data-duration="45.3" data-track-index="1" data-track-kind="graphics" />
 
-      <!-- Lower third -->
-      <div data-hf-id="hf-utna" id="lower" class="clip" data-start="3.6" data-duration="9" data-track-index="2" data-track-kind="graphics">
-        <div data-hf-id="hf-umx2" class="bars"><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-ylp6"></i><i data-hf-id="hf-0l8b"></i></div>
-        <div data-hf-id="hf-nbh4" class="name">Dato' Darwis</div>
-        <div data-hf-id="hf-x79d" class="role">TESTIMONI PELANGGAN</div>
-        <div data-hf-id="hf-azqg" class="sweep"></div>
+      <!-- Name label -->
+      <div id="lower" class="clip" data-start="2.6" data-duration="8" data-track-index="2" data-track-kind="graphics">
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="name">Dato' Darwis</div>
+        <div class="role">TESTIMONI PELANGGAN</div>
+        <div class="sweep"></div>
       </div>
 
-      <!-- HOOK: first 3 s, over the moving footage -->
-      <div data-hf-id="hf-p6tc" id="hook" class="clip" data-start="0" data-duration="3.2" data-track-index="3" data-track-kind="graphics">
-        <div data-hf-id="hf-fl5x" id="hook-dim"></div>
-        <div data-hf-id="hf-jwm3" class="kicker">TESTIMONI</div>
-        <div data-hf-id="hf-a46i" class="rule"></div>
-        <div data-hf-id="hf-w00q" class="l1">Apa kata</div>
-        <div data-hf-id="hf-9k5y" class="l2 gold-text">Dato' Darwis?</div>
-        <div data-hf-id="hf-0mva" class="sub">tentang Firqah Al-Ahmadi</div>
+      <!-- CAPTIONS (auto, from the voice-over transcript; spelling corrected) -->
+      <div id="captions" class="clip" data-start="2.24" data-duration="45.58" data-track-index="3" data-track-kind="captions" data-layout-allow-overlap>
+          <div class="cap" id="cap0"><span class="w" id="c0w0">Assalamualaikum</span> <span class="w" id="c0w1">warahmatullahi</span> <span class="w" id="c0w2">wabarakatuh.</span></div>
+          <div class="cap" id="cap1"><span class="w" id="c1w0">Terima</span> <span class="w" id="c1w1">kasih,</span></div>
+          <div class="cap" id="cap2"><span class="w" id="c2w0">saya</span> <span class="w" id="c2w1">ucapkan</span> <span class="w" id="c2w2">kepada</span></div>
+          <div class="cap" id="cap3"><span class="w gold" id="c3w0">Firqah</span> <span class="w gold" id="c3w1">Ahmadi</span></div>
+          <div class="cap" id="cap4"><span class="w" id="c4w0">di</span> <span class="w" id="c4w1">atas</span> <span class="w" id="c4w2">persembahan</span></div>
+          <div class="cap" id="cap5"><span class="w" id="c5w0">pada</span> <span class="w" id="c5w1">pagi</span> <span class="w" id="c5w2">ini</span></div>
+          <div class="cap" id="cap6"><span class="w" id="c6w0">di</span> <span class="w" id="c6w1">dalam</span> <span class="w" id="c6w2">tren</span> <span class="w gold" id="c6w3">ECRL.</span></div>
+          <div class="cap" id="cap7"><span class="w" id="c7w0">Satu</span> <span class="w" id="c7w1">persembahan</span> <span class="w gold" id="c7w2">berselawat</span></div>
+          <div class="cap" id="cap8"><span class="w" id="c8w0">di</span> <span class="w" id="c8w1">dalam</span> <span class="w" id="c8w2">tren</span> <span class="w gold" id="c8w3">ECRL</span></div>
+          <div class="cap" id="cap9"><span class="w" id="c9w0">sangat</span> <span class="w gold" id="c9w1">hebat,</span></div>
+          <div class="cap" id="cap10"><span class="w" id="c10w0">sangat</span> <span class="w gold" id="c10w1">menarik</span></div>
+          <div class="cap" id="cap11"><span class="w" id="c11w0">dan</span> <span class="w" id="c11w1">InsyaAllah.</span></div>
+          <div class="cap" id="cap12"><span class="w" id="c12w0">Selamat</span> <span class="w" id="c12w1">dengan</span> <span class="w" id="c12w2">berkat</span> <span class="w" id="c12w3">kita</span></div>
+          <div class="cap" id="cap13"><span class="w gold" id="c13w0">berselawat</span> <span class="w" id="c13w1">di</span> <span class="w" id="c13w2">dalam</span></div>
+          <div class="cap" id="cap14"><span class="w" id="c14w0">tren</span> <span class="w gold" id="c14w1">ECRL</span> <span class="w" id="c14w2">ini</span></div>
+          <div class="cap" id="cap15"><span class="w" id="c15w0">kita</span> <span class="w" id="c15w1">akan</span> <span class="w" id="c15w2">berikan</span></div>
+          <div class="cap" id="cap16"><span class="w gold" id="c16w0">keberkatan</span> <span class="w gold" id="c16w1">keselamatan</span></div>
+          <div class="cap" id="cap17"><span class="w" id="c17w0">kepada</span> <span class="w" id="c17w1">semua</span> <span class="w" id="c17w2">penumpang</span></div>
+          <div class="cap" id="cap18"><span class="w" id="c18w0">kita</span> <span class="w" id="c18w1">nanti</span></div>
+          <div class="cap" id="cap19"><span class="w" id="c19w0">yang</span> <span class="w" id="c19w1">akan</span> <span class="w" id="c19w2">menggunakan</span> <span class="w gold" id="c19w3">ECRL.</span></div>
+          <div class="cap" id="cap20"><span class="w" id="c20w0">Kita</span> <span class="w" id="c20w1">lebih</span> <span class="w" id="c20w2">bertambah</span> <span class="w" id="c20w3">lagi</span></div>
+          <div class="cap" id="cap21"><span class="w" id="c21w0">dengan</span> <span class="w" id="c21w1">persembahan</span></div>
+          <div class="cap" id="cap22"><span class="w" id="c22w0">yang</span> <span class="w" id="c22w1">dibuat</span> <span class="w" id="c22w2">oleh</span></div>
+          <div class="cap" id="cap23"><span class="w gold" id="c23w0">Firqah</span> <span class="w gold" id="c23w1">Ahmadi</span> <span class="w" id="c23w2">tadi</span></div>
+          <div class="cap" id="cap24"><span class="w" id="c24w0">kita</span> <span class="w" id="c24w1">akan</span> <span class="w" id="c24w2">InsyaAllah</span></div>
+          <div class="cap" id="cap25"><span class="w" id="c25w0">akan</span> <span class="w" id="c25w1">buat</span> <span class="w" id="c25w2">panggil</span> <span class="w" id="c25w3">lagi</span></div>
+          <div class="cap" id="cap26"><span class="w gold" id="c26w0">Firqah</span> <span class="w gold" id="c26w1">Ahmadi</span></div>
+          <div class="cap" id="cap27"><span class="w" id="c27w0">pada</span> <span class="w" id="c27w1">masa-masa</span> <span class="w" id="c27w2">akan</span> <span class="w" id="c27w3">datang.</span></div>
+          <div class="cap" id="cap28"><span class="w" id="c28w0">Satu</span> <span class="w" id="c28w1">persembahan</span> <span class="w" id="c28w2">yang</span> <span class="w gold" id="c28w3">baik,</span></div>
+          <div class="cap" id="cap29"><span class="w" id="c29w0">satu</span> <span class="w" id="c29w1">persembahan</span></div>
+          <div class="cap" id="cap30"><span class="w" id="c30w0">yang</span> <span class="w" id="c30w1">sangat</span> <span class="w gold" id="c30w2">hebat.</span></div>
+          <div class="cap" id="cap31"><span class="w gold" id="c31w0">Tahniah</span> <span class="w" id="c31w1">kepada</span></div>
+          <div class="cap" id="cap32"><span class="w gold" id="c32w0">Firqah</span> <span class="w gold" id="c32w1">Ahmadi.</span></div>
+      </div>
+
+      <!-- HOOK: cold open, quote lights up as it is spoken -->
+      <div id="hook" class="clip" data-start="0" data-duration="2.45" data-track-index="4" data-track-kind="graphics">
+        <div id="hook-dim"></div>
+        <div class="kicker">SELAWAT DALAM TREN ECRL</div>
+        <div class="rule"></div>
+        <div class="q">&ldquo;<span id="q1">Sangat</span> <span id="q2">hebat,</span><br /><span id="q3">sangat</span> <span id="q4">menarik!</span>&rdquo;</div>
+        <div class="by">&mdash; Dato' Darwis</div>
       </div>
 
       <!-- END CARD -->
-      <div data-hf-id="hf-sjgj" id="endcard" class="clip" data-start="47.9" data-duration="4.9" data-track-index="4" data-track-kind="graphics">
-        <img data-hf-id="hf-htbw" id="end-bg" src="assets/img/background.png" alt="">
-        <img data-hf-id="hf-s25j" id="end-logo" src="assets/img/logo.png" alt="Al-Ahmadi">
-        <div data-hf-id="hf-fz05" id="end-shine" data-layout-allow-overflow=""><div data-hf-id="hf-yeow"></div></div>
-        <div data-hf-id="hf-hdh5" id="end-cta" class="gold-text">Tempah Sekarang</div>
-        <div data-hf-id="hf-qe8y" id="end-sub">Firqah Al-Ahmadi · @firqah.ahmadi</div>
-        <div data-hf-id="hf-9ijs" id="end-arrow"><div data-hf-id="hf-y7yw"></div></div>
+      <div id="endcard" class="clip" data-start="47.75" data-duration="4.9" data-track-index="5" data-track-kind="graphics">
+        <img id="end-bg" src="assets/img/background.png" alt="" />
+        <img id="end-logo" src="assets/img/logo.png" alt="Al-Ahmadi" />
+        <div id="end-shine" data-layout-allow-overflow><div></div></div>
+        <div id="end-cta" class="gold-text">Tempah Sekarang</div>
+        <div id="end-sub">Firqah Al-Ahmadi &middot; @firqah.ahmadi</div>
+        <div id="end-arrow"><div></div></div>
       </div>
 
       <!-- SFX -->
-      <audio data-hf-id="hf-enp3" id="sfx-impact" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.1" data-track-index="11" data-volume="0.4"></audio>
-      <audio data-hf-id="hf-1a3s" id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.75" data-duration="3" data-track-index="12" data-volume="0.3" data-fade-out="0.8"></audio>
-      <audio data-hf-id="hf-fi87" id="sfx-pop" src="assets/sfx/pop.mp3" data-start="3.75" data-duration="0.72" data-track-index="11" data-volume="0.28"></audio>
-      <audio data-hf-id="hf-h7fk" id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="47.85" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
-      <audio data-hf-id="hf-nrvy" id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="48.65" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
-      <audio data-hf-id="hf-4twx" id="sfx-chime" src="assets/sfx/chime.mp3" data-start="49.3" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="sfx-impact" src="assets/sfx/impact-bass-1.mp3" data-start="0.03" data-duration="2.1" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-whoosh1" src="assets/sfx/whoosh-cinematic.mp3" data-start="2.05" data-duration="2.2" data-track-index="12" data-volume="0.28" data-fade-out="0.6"></audio>
+      <audio id="sfx-pop" src="assets/sfx/pop.mp3" data-start="2.75" data-duration="0.72" data-track-index="11" data-volume="0.25"></audio>
+      <audio id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="47.70" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-sparkle" src="assets/sfx/sparkle.mp3" data-start="48.50" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-chime" src="assets/sfx/chime.mp3" data-start="49.15" data-duration="2.5" data-track-index="11" data-volume="0.25"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
-      /* ---- Camera: slow push, punch-ins on each pause cut ---- */
-      tl.fromTo("#punch", { scale: 1.0 }, { scale: 1.06, duration: 40.4, ease: "none" }, 0);
-      tl.set("#punch", { scale: 1.16 }, 40.4);
-      tl.set("#punch", { scale: 1.04 }, 43.25);
-      tl.set("#punch", { scale: 1.12 }, 45.55);
-      tl.to("#punch", { scale: 1.16, duration: 2.3, ease: "none" }, 45.6);
+      /* ---- Camera: punch-ins hide every pause cut ---- */
+      tl.set("#punch", { scale: 1.14 }, 0);
+      tl.to("#punch", { scale: 1.18, duration: 2.2, ease: "none" }, 0.02);
+      tl.set("#punch", { scale: 1.0 }, 2.24);
+      tl.to("#punch", { scale: 1.03, duration: 3.2, ease: "none" }, 2.26);
+      tl.set("#punch", { scale: 1.1 }, 5.54);
+      tl.set("#punch", { scale: 1.0 }, 7.92);
+      tl.to("#punch", { scale: 1.06, duration: 24.6, ease: "none" }, 7.94);
+      tl.set("#punch", { scale: 1.14 }, 32.57);
+      tl.set("#punch", { scale: 1.04 }, 40.22);
+      tl.set("#punch", { scale: 1.12 }, 43.07);
+      tl.set("#punch", { scale: 1.05 }, 45.37);
+      tl.to("#punch", { scale: 1.12, duration: 2.4, ease: "none" }, 45.39);
+      // flash-cut from cold open into the interview
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.24);
 
-      /* ---- HOOK 0–3.2 s (frame 0 = readable thumbnail) ---- */
-      tl.fromTo("#hook .l2", { scale: 1.15 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
-      tl.fromTo("#hook .l1", { y: -20, opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0);
-      tl.fromTo("#hook .kicker", { scale: 1.2, opacity: 0.7 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
-      tl.fromTo("#hook .rule", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0);
-      tl.fromTo("#hook .sub", { y: 24, opacity: 0.7 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.1);
-      tl.to("#hook .l2", { scale: 1.05, duration: 2.1, ease: "none" }, 0.55);
-      tl.to(["#hook .kicker", "#hook .rule", "#hook .l1", "#hook .l2", "#hook .sub"], { y: -100, opacity: 0, duration: 0.35, ease: "power3.in", stagger: 0.03 }, 2.7);
-      tl.to("#hook-dim", { opacity: 0, duration: 0.45, ease: "power2.out" }, 2.75);
+      /* ---- HOOK 0–2.45 s: quote on screen at frame 0, words light up as spoken ---- */
+      tl.fromTo("#hook .q", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hook .rule", { scaleX: 0.3 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 0);
+      [["#q1", 0.05], ["#q2", 0.71], ["#q3", 1.39], ["#q4", 1.96]].forEach(([id, t]) => {
+        tl.set(id, { className: "on" }, t);
+        tl.fromTo(id, { scale: 1.18 }, { scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, t);
+      });
+      tl.to(["#hook .kicker", "#hook .rule", "#hook .q", "#hook .by"], { y: -80, opacity: 0, duration: 0.22, ease: "power3.in", stagger: 0.02 }, 2.12);
+      tl.to("#hook-dim", { opacity: 0, duration: 0.2 }, 2.24);
 
       /* ---- Logo bug ---- */
-      tl.fromTo("#bug", { y: -20, opacity: 0 }, { y: 0, opacity: 0.95, duration: 0.6, ease: "power3.out" }, 3.25);
-      tl.to("#bug", { opacity: 0, duration: 0.3 }, 47.25);
+      tl.fromTo("#bug", { y: -20, opacity: 0 }, { y: 0, opacity: 0.95, duration: 0.6, ease: "power3.out" }, 2.45);
+      tl.to("#bug", { opacity: 0, duration: 0.3 }, 47.35);
 
-      /* ---- Lower third 3.6–12.6 s ---- */
-      tl.fromTo("#lower", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 3.65);
-      tl.fromTo("#lower .name", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.85);
-      tl.fromTo("#lower .role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.95);
-      tl.fromTo("#lower .sweep", { x: 0 }, { x: 900, duration: 1.1, ease: "power2.inOut" }, 4.4);
+      /* ---- Name label 2.6–10.6 s ---- */
+      tl.fromTo("#lower", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 2.65);
+      tl.fromTo("#lower .name", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 2.85);
+      tl.fromTo("#lower .role", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 2.95);
+      tl.fromTo("#lower .sweep", { x: 0 }, { x: 900, duration: 1.1, ease: "power2.inOut" }, 3.4);
       document.querySelectorAll("#lower .bars i").forEach((b, i) => {
-        tl.set(b, { scaleY: 0.3 }, 3.6);
-        for (let k = 0; k < 20; k++) {
+        tl.set(b, { scaleY: 0.3 }, 2.6);
+        for (let k = 0; k < 18; k++) {
           const v = 0.25 + 0.75 * Math.abs(Math.sin(k * 1.7 + i * 2.3) * Math.cos(k * 0.6 + i));
-          tl.to(b, { scaleY: v, duration: 0.4, ease: "sine.inOut" }, 4.2 + k * 0.4);
+          tl.to(b, { scaleY: v, duration: 0.4, ease: "sine.inOut" }, 3.2 + k * 0.4);
         }
       });
-      tl.to("#lower", { x: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 12.15);
+      tl.to("#lower", { x: -60, opacity: 0, duration: 0.4, ease: "power2.in" }, 10.15);
 
-      /* ---- END CARD 47.9–52.8 s ---- */
-      const E = 47.9;
+      /* ---- Captions: line in, each word pops gold-white as it is spoken ---- */
+      function capLine(sel, start, end, times) {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, start - 0.04);
+        const ws = document.querySelectorAll(sel + " .w");
+        ws.forEach((w, i) => {
+          tl.fromTo(w, { opacity: 0.8, scale: 0.94 }, { opacity: 1, scale: 1.1, duration: 0.1, ease: "power2.out" }, times[i]);
+          tl.to(w, { scale: 1, duration: 0.15, ease: "power2.out" }, times[i] + 0.1);
+        });
+        tl.to(sel, { opacity: 0, duration: 0.08 }, end - 0.08);
+      }
+      capLine("#cap0", 2.330, 3.730, [2.330, 2.710, 3.130]);
+      capLine("#cap1", 3.730, 4.430, [3.730, 4.000]);
+      capLine("#cap2", 4.430, 5.620, [4.430, 4.670, 5.030]);
+      capLine("#cap3", 5.620, 7.140, [5.620, 5.870]);
+      capLine("#cap4", 7.140, 8.800, [7.140, 7.380, 8.000]);
+      capLine("#cap5", 8.800, 10.440, [8.800, 9.600, 10.070]);
+      capLine("#cap6", 10.440, 11.920, [10.440, 10.630, 11.120, 11.510]);
+      capLine("#cap7", 11.920, 14.760, [11.920, 12.530, 13.680]);
+      capLine("#cap8", 14.760, 16.300, [14.760, 15.410, 15.490, 15.900]);
+      capLine("#cap9", 16.300, 17.640, [16.300, 16.960]);
+      capLine("#cap10", 17.640, 18.500, [17.640, 18.210]);
+      capLine("#cap11", 18.500, 19.960, [18.500, 18.700]);
+      capLine("#cap12", 19.960, 23.350, [19.960, 20.670, 21.360, 22.360]);
+      capLine("#cap13", 23.350, 23.930, [23.350, 23.450, 23.520]);
+      capLine("#cap14", 23.930, 24.840, [23.930, 24.250, 24.570]);
+      capLine("#cap15", 24.840, 25.520, [24.840, 25.020, 25.200]);
+      capLine("#cap16", 25.520, 26.840, [25.520, 26.600]);
+      capLine("#cap17", 26.840, 28.160, [26.840, 27.220, 27.540]);
+      capLine("#cap18", 28.160, 28.810, [28.160, 28.400]);
+      capLine("#cap19", 28.810, 30.080, [28.810, 28.920, 29.120, 29.670]);
+      capLine("#cap20", 30.080, 31.960, [30.080, 30.690, 30.850, 31.620]);
+      capLine("#cap21", 31.960, 32.930, [31.960, 32.620]);
+      capLine("#cap22", 32.930, 34.080, [32.930, 33.260, 33.750]);
+      capLine("#cap23", 34.080, 35.550, [34.080, 34.580, 35.070]);
+      capLine("#cap24", 35.550, 36.670, [35.550, 35.730, 36.000]);
+      capLine("#cap25", 36.670, 38.030, [36.670, 36.940, 37.260, 37.645]);
+      capLine("#cap26", 38.030, 38.700, [38.030, 38.340]);
+      capLine("#cap27", 38.700, 40.390, [38.700, 38.940, 39.480, 39.720]);
+      capLine("#cap28", 40.390, 42.730, [40.390, 40.680, 41.750, 42.140]);
+      capLine("#cap29", 42.730, 44.000, [42.730, 43.660]);
+      capLine("#cap30", 44.000, 45.520, [44.000, 44.320, 44.800]);
+      capLine("#cap31", 45.520, 46.120, [45.520, 45.760]);
+      capLine("#cap32", 46.120, 47.560, [46.120, 46.480]);
+
+      /* ---- END CARD ---- */
+      const E = 47.75;
       tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, E);
       tl.fromTo("#end-bg", { scale: 1.06, transformOrigin: "50% 100%" }, { scale: 1.0, duration: 4.9, ease: "power1.out" }, E);
       tl.fromTo("#end-logo", { scale: 0.6, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, E + 0.3);

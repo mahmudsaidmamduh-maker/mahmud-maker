@@ -1,0 +1,584 @@
+[
+  {
+    "text": "Assalamualaikum",
+    "start": 0.09,
+    "end": 0.47,
+    "id": "w0"
+  },
+  {
+    "text": "warahmatullahi",
+    "start": 0.47,
+    "end": 0.89,
+    "id": "w1"
+  },
+  {
+    "text": "wabarakatuh.",
+    "start": 0.89,
+    "end": 1.4,
+    "id": "w2"
+  },
+  {
+    "text": "Terima",
+    "start": 1.49,
+    "end": 1.75,
+    "id": "w3"
+  },
+  {
+    "text": "kasih,",
+    "start": 1.76,
+    "end": 2.19,
+    "id": "w4"
+  },
+  {
+    "text": "saya",
+    "start": 2.19,
+    "end": 2.43,
+    "id": "w5"
+  },
+  {
+    "text": "cuykan",
+    "start": 2.43,
+    "end": 2.79,
+    "id": "w6"
+  },
+  {
+    "text": "kepada",
+    "start": 2.79,
+    "end": 3.2,
+    "id": "w7"
+  },
+  {
+    "text": "Firkah",
+    "start": 4.2,
+    "end": 4.45,
+    "id": "w8"
+  },
+  {
+    "text": "Ahmadi",
+    "start": 4.45,
+    "end": 5.72,
+    "id": "w9"
+  },
+  {
+    "text": "di",
+    "start": 5.72,
+    "end": 5.96,
+    "id": "w10"
+  },
+  {
+    "text": "atas",
+    "start": 5.96,
+    "end": 6.43,
+    "id": "w11"
+  },
+  {
+    "text": "Persembahan",
+    "start": 7.68,
+    "end": 8.48,
+    "id": "w12"
+  },
+  {
+    "text": "pada",
+    "start": 8.48,
+    "end": 9.28,
+    "id": "w13"
+  },
+  {
+    "text": "pagi",
+    "start": 9.28,
+    "end": 9.74,
+    "id": "w14"
+  },
+  {
+    "text": "ini",
+    "start": 9.75,
+    "end": 10.12,
+    "id": "w15"
+  },
+  {
+    "text": "di",
+    "start": 10.12,
+    "end": 10.31,
+    "id": "w16"
+  },
+  {
+    "text": "dalam",
+    "start": 10.31,
+    "end": 10.8,
+    "id": "w17"
+  },
+  {
+    "text": "tren",
+    "start": 10.8,
+    "end": 11.19,
+    "id": "w18"
+  },
+  {
+    "text": "ECRL.",
+    "start": 11.19,
+    "end": 11.6,
+    "id": "w19"
+  },
+  {
+    "text": "Satu",
+    "start": 11.6,
+    "end": 12.21,
+    "id": "w20"
+  },
+  {
+    "text": "persembahan",
+    "start": 12.21,
+    "end": 13.35,
+    "id": "w21"
+  },
+  {
+    "text": "berselawat",
+    "start": 13.36,
+    "end": 14.44,
+    "id": "w22"
+  },
+  {
+    "text": "di",
+    "start": 14.44,
+    "end": 15.09,
+    "id": "w23"
+  },
+  {
+    "text": "dalam",
+    "start": 15.09,
+    "end": 15.17,
+    "id": "w24"
+  },
+  {
+    "text": "tren",
+    "start": 15.17,
+    "end": 15.58,
+    "id": "w25"
+  },
+  {
+    "text": "ECRL",
+    "start": 15.58,
+    "end": 15.98,
+    "id": "w26"
+  },
+  {
+    "text": "sangat",
+    "start": 15.98,
+    "end": 16.64,
+    "id": "w27"
+  },
+  {
+    "text": "hebat,",
+    "start": 16.64,
+    "end": 17.32,
+    "id": "w28"
+  },
+  {
+    "text": "sangat",
+    "start": 17.32,
+    "end": 17.89,
+    "id": "w29"
+  },
+  {
+    "text": "menarik",
+    "start": 17.89,
+    "end": 18.18,
+    "id": "w30"
+  },
+  {
+    "text": "dan",
+    "start": 18.18,
+    "end": 18.38,
+    "id": "w31"
+  },
+  {
+    "text": "insya",
+    "start": 18.38,
+    "end": 18.69,
+    "id": "w32"
+  },
+  {
+    "text": "Allah.",
+    "start": 18.71,
+    "end": 19.28,
+    "id": "w33"
+  },
+  {
+    "text": "Berselamat",
+    "start": 19.64,
+    "end": 20.35,
+    "id": "w34"
+  },
+  {
+    "text": "dengan",
+    "start": 20.35,
+    "end": 21.04,
+    "id": "w35"
+  },
+  {
+    "text": "berkat",
+    "start": 21.04,
+    "end": 22.04,
+    "id": "w36"
+  },
+  {
+    "text": "kita",
+    "start": 22.04,
+    "end": 23.02,
+    "id": "w37"
+  },
+  {
+    "text": "berselawat",
+    "start": 23.03,
+    "end": 23.04,
+    "id": "w38"
+  },
+  {
+    "text": "di",
+    "start": 23.13,
+    "end": 23.2,
+    "id": "w39"
+  },
+  {
+    "text": "dalam",
+    "start": 23.2,
+    "end": 23.61,
+    "id": "w40"
+  },
+  {
+    "text": "tren",
+    "start": 23.61,
+    "end": 23.93,
+    "id": "w41"
+  },
+  {
+    "text": "ECRL",
+    "start": 23.93,
+    "end": 24.25,
+    "id": "w42"
+  },
+  {
+    "text": "ini",
+    "start": 24.25,
+    "end": 24.52,
+    "id": "w43"
+  },
+  {
+    "text": "kita",
+    "start": 24.52,
+    "end": 24.7,
+    "id": "w44"
+  },
+  {
+    "text": "akan",
+    "start": 24.7,
+    "end": 24.88,
+    "id": "w45"
+  },
+  {
+    "text": "berikan",
+    "start": 24.88,
+    "end": 25.2,
+    "id": "w46"
+  },
+  {
+    "text": "keberkatan",
+    "start": 25.2,
+    "end": 25.84,
+    "id": "w47"
+  },
+  {
+    "text": "keselamatan",
+    "start": 26.28,
+    "end": 26.52,
+    "id": "w48"
+  },
+  {
+    "text": "kepada",
+    "start": 26.52,
+    "end": 26.9,
+    "id": "w49"
+  },
+  {
+    "text": "semua",
+    "start": 26.9,
+    "end": 27.22,
+    "id": "w50"
+  },
+  {
+    "text": "penumpang",
+    "start": 27.22,
+    "end": 27.84,
+    "id": "w51"
+  },
+  {
+    "text": "kita",
+    "start": 27.84,
+    "end": 28.08,
+    "id": "w52"
+  },
+  {
+    "text": "nanti",
+    "start": 28.08,
+    "end": 28.4,
+    "id": "w53"
+  },
+  {
+    "text": "yang",
+    "start": 28.49,
+    "end": 28.6,
+    "id": "w54"
+  },
+  {
+    "text": "akan",
+    "start": 28.6,
+    "end": 28.8,
+    "id": "w55"
+  },
+  {
+    "text": "menggunakan",
+    "start": 28.8,
+    "end": 29.35,
+    "id": "w56"
+  },
+  {
+    "text": "ECRL.",
+    "start": 29.35,
+    "end": 29.76,
+    "id": "w57"
+  },
+  {
+    "text": "Kita",
+    "start": 29.76,
+    "end": 30.37,
+    "id": "w58"
+  },
+  {
+    "text": "lebih",
+    "start": 30.37,
+    "end": 30.53,
+    "id": "w59"
+  },
+  {
+    "text": "bertambah",
+    "start": 30.53,
+    "end": 31.3,
+    "id": "w60"
+  },
+  {
+    "text": "lagi",
+    "start": 31.3,
+    "end": 31.64,
+    "id": "w61"
+  },
+  {
+    "text": "dengan",
+    "start": 31.64,
+    "end": 32.2,
+    "id": "w62"
+  },
+  {
+    "text": "persembahan",
+    "start": 32.8,
+    "end": 33.11,
+    "id": "w63"
+  },
+  {
+    "text": "yang",
+    "start": 33.11,
+    "end": 33.44,
+    "id": "w64"
+  },
+  {
+    "text": "dibuat",
+    "start": 33.44,
+    "end": 33.91,
+    "id": "w65"
+  },
+  {
+    "text": "oleh",
+    "start": 33.93,
+    "end": 34.26,
+    "id": "w66"
+  },
+  {
+    "text": "Firkah",
+    "start": 34.26,
+    "end": 34.76,
+    "id": "w67"
+  },
+  {
+    "text": "Ahmadi",
+    "start": 34.76,
+    "end": 35.25,
+    "id": "w68"
+  },
+  {
+    "text": "tadi",
+    "start": 35.25,
+    "end": 35.64,
+    "id": "w69"
+  },
+  {
+    "text": "kita",
+    "start": 35.73,
+    "end": 35.91,
+    "id": "w70"
+  },
+  {
+    "text": "akan",
+    "start": 35.91,
+    "end": 36.18,
+    "id": "w71"
+  },
+  {
+    "text": "insya",
+    "start": 36.18,
+    "end": 36.5,
+    "id": "w72"
+  },
+  {
+    "text": "Allah",
+    "start": 36.51,
+    "end": 36.85,
+    "id": "w73"
+  },
+  {
+    "text": "akan",
+    "start": 36.85,
+    "end": 37.12,
+    "id": "w74"
+  },
+  {
+    "text": "buat",
+    "start": 37.12,
+    "end": 37.44,
+    "id": "w75"
+  },
+  {
+    "text": "panggil",
+    "start": 37.44,
+    "end": 37.825,
+    "id": "w76"
+  },
+  {
+    "text": "lagi",
+    "start": 37.825,
+    "end": 38.21,
+    "id": "w77"
+  },
+  {
+    "text": "referka",
+    "start": 38.21,
+    "end": 38.52,
+    "id": "w78"
+  },
+  {
+    "text": "Ahmadi",
+    "start": 38.52,
+    "end": 38.88,
+    "id": "w79"
+  },
+  {
+    "text": "pada",
+    "start": 38.88,
+    "end": 39.12,
+    "id": "w80"
+  },
+  {
+    "text": "masa-masa",
+    "start": 39.12,
+    "end": 39.66,
+    "id": "w81"
+  },
+  {
+    "text": "akan",
+    "start": 39.66,
+    "end": 39.9,
+    "id": "w82"
+  },
+  {
+    "text": "datang.",
+    "start": 39.9,
+    "end": 40.47,
+    "id": "w83"
+  },
+  {
+    "text": "Satu",
+    "start": 40.57,
+    "end": 40.86,
+    "id": "w84"
+  },
+  {
+    "text": "persembahan",
+    "start": 40.86,
+    "end": 41.91,
+    "id": "w85"
+  },
+  {
+    "text": "yang",
+    "start": 41.93,
+    "end": 42.32,
+    "id": "w86"
+  },
+  {
+    "text": "baik,",
+    "start": 42.32,
+    "end": 42.9,
+    "id": "w87"
+  },
+  {
+    "text": "satu",
+    "start": 42.91,
+    "end": 43.32,
+    "id": "w88"
+  },
+  {
+    "text": "persembahan",
+    "start": 43.84,
+    "end": 44.18,
+    "id": "w89"
+  },
+  {
+    "text": "yang",
+    "start": 44.18,
+    "end": 44.5,
+    "id": "w90"
+  },
+  {
+    "text": "sangat",
+    "start": 44.5,
+    "end": 44.97,
+    "id": "w91"
+  },
+  {
+    "text": "hebat.",
+    "start": 44.98,
+    "end": 45.64,
+    "id": "w92"
+  },
+  {
+    "text": "Tanya",
+    "start": 45.7,
+    "end": 45.94,
+    "id": "w93"
+  },
+  {
+    "text": "kepada",
+    "start": 45.94,
+    "end": 46.3,
+    "id": "w94"
+  },
+  {
+    "text": "Firkah",
+    "start": 46.3,
+    "end": 46.66,
+    "id": "w95"
+  },
+  {
+    "text": "Ahmadi.",
+    "start": 46.66,
+    "end": 47.24,
+    "id": "w96"
+  }
+]
