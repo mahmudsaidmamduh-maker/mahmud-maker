@@ -1,3 +1,6 @@
 node_modules/
 work/
+.hyperframes/
 assets/src/raw.mp4
+assets/video.mp4
+renders/
