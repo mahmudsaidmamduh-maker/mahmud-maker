@@ -47,10 +47,11 @@
         { s: 0.0, e: 3.2, ar: [["عَلَيْهِ", 0.0], ["صَلَاةُ", 0.08], ["اللهِ", 0.16, 1], ["تَسْلِيمُ", 0.3], ["رَحْمَانِ", 0.9, 1]],
           rm: "ʿAlaihi ṣalātullāhi taslīmu Raḥmāni",
           ms: "Ke atas Baginda *ﷺ* limpahan rahmah daripada *Allah* dan kesejahteraan daripada Tuhan Yang *Maha Pengasih*" },
-        { s: 3.2, e: 25.2, ar: [["وَمِنْ", 3.4], ["بَعْدِهِ", 4.8], ["يَغْشَاكَ", 6.8], ["مَا", 11.0], ["قُلْتُ", 11.6], ["مُشْفِقًا", 12.7, 1]],
+        { s: 3.2, e: 14.2, ar: [["وَمِنْ", 3.4], ["بَعْدِهِ", 4.8], ["يَغْشَاكَ", 6.8], ["مَا", 11.0], ["قُلْتُ", 11.6], ["مُشْفِقًا", 12.7, 1]],
           rm: "Wa min baʿdihi yaghshāka mā qultu mushfiqā",
           ms: "Dan selepas itu, semoga ia *sentiasa menyelubungimu* selama aku mengucapkannya dalam keadaan *bimbang*" },
-        { s: 25.3, e: 31.9, ar: [["سَأَلْتُكَ", 25.5], ["بِالْمُخْتَارِ", 26.9, 1]],
+        // sung at 14.4 / 17.9, then repeated around 23–27 (re-pops)
+        { s: 14.3, e: 31.9, ar: [["سَأَلْتُكَ", 14.4], ["بِالْمُخْتَارِ", 17.9, 1]], again: [[0, 23.4], [1, 25.3]],
           rm: "Saʾaltuka bil-Mukhtāri…",
           ms: "Aku memohon kepada-Mu dengan keberkatan *al-Mukhtar* (Nabi yang Terpilih *ﷺ*)…" },
         { s: 32.0, e: 39.6, ar: [["سَأَلْتُكَ", 32.2], ["بِالْمُخْتَارِ", 33.6, 1], ["عَفْوًا", 35.2, 1], ["عَنِ", 36.8], ["الْجَانِي", 37.5]],
@@ -115,6 +116,13 @@
         cue.ar.forEach(([, t], j) => {
           tl.fromTo(arW[j], { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)", immediateRender: i === 0 && j === 0 }, t);
         });
+        // repeated phrase inside the same cue: dim the words, then pop them again as re-sung
+        if (cue.again) {
+          tl.to(arW, { opacity: 0.25, duration: 0.25 }, cue.again[0][1] - 0.35);
+          cue.again.forEach(([j, t]) => {
+            tl.fromTo(arW[j], { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)", immediateRender: false }, t);
+          });
+        }
         tl.fromTo(el.querySelector(".rm"), { opacity: 0 }, { opacity: 0.95, duration: 0.3, immediateRender: false }, cue.ar[0][1]);
         const msW = el.querySelectorAll(".ms .w");
         const span = Math.min(2.6, (cue.e - cue.s) * 0.6);
