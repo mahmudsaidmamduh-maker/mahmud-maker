@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Rupa filem lama: kelabu pudar + glow lembut + grain + vignette + kerlipan.
+# Rupa filem lama: kelabu pudar + glow lembut + grain halus + vignette (tanpa kerlipan).
 # Guna: tools/filem-lama.sh <input.mp4> <output.mp4> [mask-kabur.png] [saat_mula] [durasi]
 set -euo pipefail
 IN="$1"; OUT="$2"; MASK="${3:-assets/mask-kabur.png}"; SS="${4:-0}"; T="${5:-}"
 TARG=(); [ -n "$T" ] && TARG=(-t "$T")
 # NO_GRADE=1 : kekalkan warna asal video (contoh video yang sudah hitam-putih)
 if [ "${NO_GRADE:-0}" = "1" ]; then
-  GRADE="curves=all='0/0.03 0.4/0.47 1/1',"
+  GRADE="curves=all='0/0.05 0.25/0.38 0.5/0.64 1/1',"
   VIG=""
 else
   VIG="vignette=angle=PI/4.2,"
@@ -22,6 +22,5 @@ ${GRADE}split[base][hl];\
 [base][glow]blend=all_mode=screen:all_opacity=0.45,\
 gblur=sigma=0.6,unsharp=5:5:0.35,\
 format=yuv420p,eq=contrast=0.95,${VIG}\
-eq=brightness='0.012*sin(2*PI*t*7.3)+0.008*sin(2*PI*t*2.1)':eval=frame,\
-noise=alls=14:allf=t+u,\
+noise=alls=8:allf=t+u,\
 format=yuv420p[v]" -map "[v]" -an -c:v libx264 -crf 18 -preset medium -movflags +faststart "$OUT"
