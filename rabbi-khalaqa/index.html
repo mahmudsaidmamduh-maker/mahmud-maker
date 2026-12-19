@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Amiri"; font-weight: 700; src: url(assets/fonts/amiri-arabic-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 500; src: url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url(assets/fonts/poppins-latin-800-normal.woff2) format("woff2"); }
+
+      :root {
+        --gold: #e6c27a;
+        --outline: 0 0 2px #06160f, 0 0 2px #06160f, 2px 2px 0 #06160f, -2px -2px 0 #06160f,
+          2px -2px 0 #06160f, -2px 2px 0 #06160f, 0 4px 14px rgba(0, 0, 0, 0.6);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", "Amiri", sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      #video { width: 1080px; height: 1920px; object-fit: cover; }
+
+      #logo { position: absolute; left: 44px; top: 48px; width: 170px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65)); }
+
+      #shade { position: absolute; left: 0; right: 0; top: 380px; height: 680px; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0.4) 70%, rgba(0, 0, 0, 0)); }
+      .awan { position: absolute; width: 1400px; height: 900px; }
+      #awan-back { left: -160px; top: 1080px; }
+      #awan-front { left: -160px; top: 1140px; }
+      #qr { position: absolute; left: 50%; top: 50%; width: 820px; margin-left: -410px; margin-top: -460px; border-radius: 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7); }
+      .line { position: absolute; left: 130px; right: 130px; top: 720px; text-align: center; opacity: 0; }
+      .ar { direction: rtl; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-family: "Amiri", serif; font-weight: 700; font-size: 74px; line-height: 1.6; }
+      .rm { margin-top: 4px; font-weight: 500; font-style: italic; font-size: 34px; color: #f4e3bd; text-shadow: var(--outline); }
+      .ms { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-weight: 800; font-size: 42px; line-height: 1.32; }
+      .w { display: inline-block; color: #fff; text-shadow: var(--outline); transform-origin: 50% 70%; }
+      .w.k { color: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="168.4" data-width="1080" data-height="1920">
+      <video id="video" class="clip" src="assets/video.mp4" data-start="0" data-duration="168.4" data-media-start="0" muted playsinline data-track-index="0"></video>
+      <!-- audio: original + church reverb, -16 LUFS (assets/audio/qasidah-reverb.wav) -->
+      <audio id="vox" src="assets/audio/qasidah-reverb.wav" data-start="0" data-duration="168.4" data-media-start="0" data-fade-out="1.5" data-track-index="2"></audio>
+      <div id="overlay" class="clip" data-start="0" data-duration="168.4" data-track-index="1">
+        <img id="awan-back" class="awan" src="assets/awan-11.png" alt="" />
+        <img id="awan-front" class="awan" src="assets/awan-23.png" alt="" />
+        <div id="shade"></div>
+        <div id="lyrics"></div>
+        <img id="logo" src="assets/logo.png" alt="Firqah Al-Ahmadi" />
+      </div>
+      <!-- outro: QR card while the music ends -->
+      <div id="outro" class="clip" data-start="162.2" data-duration="6.2" data-track-index="3">
+        <img id="qr" src="assets/qr.png" alt="Imbas untuk info &amp; tempahan" />
+      </div>
+    </div>
+
+    <script src="lirik.js"></script>
+    <script>
+      const L = window.LIRIK;
+
+      const host = document.getElementById("lyrics");
+      const lines = L.map((cue, i) => {
+        const el = document.createElement("div");
+        el.className = "line";
+        const ar = document.createElement("div");
+        ar.className = "ar";
+        cue.ar.forEach(([t, , k]) => {
+          const w = document.createElement("span");
+          w.className = "w" + (k ? " k" : "");
+          w.textContent = t;
+          ar.appendChild(w);
+        });
+        const rm = document.createElement("div");
+        rm.className = "rm";
+        rm.textContent = cue.rm;
+        const ms = document.createElement("div");
+        ms.className = "ms";
+        cue.ms.split(/(\*[^*]+\*)/).filter(Boolean).forEach((chunk) => {
+          const key = chunk.startsWith("*");
+          chunk.replace(/\*/g, "").trim().split(/\s+/).filter(Boolean).forEach((word) => {
+            // attach bare punctuation (e.g. ",") to the previous word
+            if (/^[,.;:!?…)]+$/.test(word) && ms.lastChild) {
+              const p = document.createElement("span");
+              p.style.color = "#fff";
+              p.textContent = word;
+              ms.lastChild.appendChild(p);
+              return;
+            }
+            const w = document.createElement("span");
+            w.className = "w" + (key ? " k" : "");
+            w.textContent = word;
+            ms.appendChild(w);
+          });
+        });
+        el.append(ar, rm, ms);
+        host.appendChild(el);
+        return el;
+      });
+
+      gsap.set(".line, .rm, .ms .w", { opacity: 0 });
+      gsap.set(".line", { yPercent: -50 });
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#logo", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.1);
+
+      L.forEach((cue, i) => {
+        const el = lines[i];
+        tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, cue.s);
+        tl.to(el, { opacity: 0, y: -16, duration: 0.2, ease: "power1.in" }, cue.e - 0.2);
+        const arW = el.querySelectorAll(".ar .w");
+        cue.ar.forEach(([, t], j) => {
+          tl.fromTo(arW[j], { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)", immediateRender: i === 0 && j === 0 }, t);
+        });
+        // repeated phrase inside the same cue: dim the words, then pop them again as re-sung
+        if (cue.again) {
+          tl.to(arW, { opacity: 0.25, duration: 0.25 }, cue.again[0][1] - 0.35);
+          cue.again.forEach(([j, t]) => {
+            tl.fromTo(arW[j], { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)", immediateRender: false }, t);
+          });
+        }
+        tl.fromTo(el.querySelector(".rm"), { opacity: 0 }, { opacity: 0.95, duration: 0.3, immediateRender: false }, cue.ar[0][1]);
+        const msW = el.querySelectorAll(".ms .w");
+        const span = Math.min(2.6, (cue.e - cue.s) * 0.6);
+        msW.forEach((w, j) => {
+          tl.fromTo(w, { opacity: 0, scale: 0.6, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(2.6)", immediateRender: false }, cue.s + 0.15 + (span * j) / msW.length);
+        });
+      });
+
+      // clouds drift slowly in opposite directions and breathe up/down
+      const D = 168.4;
+      tl.fromTo("#awan-back", { x: 0 }, { x: 110, duration: D, ease: "none" }, 0);
+      tl.fromTo("#awan-front", { x: 0 }, { x: -120, duration: D, ease: "none" }, 0);
+      tl.fromTo("#awan-back", { y: 0 }, { y: -18, duration: 6, ease: "sine.inOut", repeat: Math.floor(D / 6) - 1, yoyo: true }, 0);
+      tl.fromTo("#awan-front", { y: 0 }, { y: 14, duration: 7.5, ease: "sine.inOut", repeat: Math.floor(D / 7.5) - 1, yoyo: true }, 0);
+      // outro QR card
+      tl.fromTo("#qr", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 162.3);
+      tl.to("#lyrics, #shade", { opacity: 0, duration: 0.4 }, 162.0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
