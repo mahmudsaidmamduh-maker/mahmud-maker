@@ -35,18 +35,18 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="168.4" data-width="1080" data-height="1920">
-      <!-- assets/video.mp4: dibuat oleh tools/filem-lama.sh (rupa filem lama kelabu + lantai dikaburkan dgn assets/mask-kabur.png) -->
-      <video id="video" class="clip" src="assets/video.mp4" data-start="0" data-duration="168.4" data-media-start="0" muted playsinline data-track-index="0"></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="167.6" data-width="1080" data-height="1920">
+      <!-- assets/video.mp4: VID 381393 (hitam-putih) diproses dgn NO_GRADE=1 tools/filem-lama.sh (glow, grain, lantai dikaburkan) -->
+      <video id="video" class="clip" src="assets/video.mp4" data-start="0" data-duration="167.6" data-media-start="0" muted playsinline data-track-index="0"></video>
       <!-- audio: original + church reverb, -16 LUFS (assets/audio/qasidah-reverb.wav) -->
-      <audio id="vox" src="assets/audio/qasidah-reverb.wav" data-start="0" data-duration="168.4" data-media-start="0" data-fade-out="1.5" data-track-index="2"></audio>
-      <div id="overlay" class="clip" data-start="0" data-duration="168.4" data-track-index="1">
+      <audio id="vox" src="assets/audio/qasidah-reverb.wav" data-start="0" data-duration="167.6" data-media-start="0" data-fade-out="1.5" data-track-index="2"></audio>
+      <div id="overlay" class="clip" data-start="0" data-duration="167.6" data-track-index="1">
         <div id="shade"></div>
         <div id="lyrics"></div>
         <img id="logo" src="assets/logo.png" alt="Firqah Al-Ahmadi" />
       </div>
       <!-- end card: flyer background + QR (assets/end-bg.jpg built from assets/src/flyer.png) -->
-      <div id="outro" class="clip" data-start="162.0" data-duration="6.4" data-track-index="3">
+      <div id="outro" class="clip" data-start="163.1" data-duration="4.5" data-track-index="3">
         <div id="end-bg" class="clip"></div>
         <img id="end-logo" src="assets/logo.png" alt="Firqah Al-Ahmadi" />
         <img id="qr" src="assets/qr.png" alt="Imbas untuk info &amp; tempahan" />
@@ -125,11 +125,11 @@
       });
 
       // outro QR card
-      tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 162.0);
+      tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 163.1);
       // logo stays in the top-left corner: same spot as during the video
-      tl.set("#end-logo", { opacity: 1 }, 162.0);
-      tl.fromTo("#qr", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 162.7);
-      tl.to("#logo", { opacity: 0, duration: 0.4 }, 162.0);
+      tl.set("#end-logo", { opacity: 1 }, 163.1);
+      tl.fromTo("#qr", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 163.8);
+      tl.to("#logo", { opacity: 0, duration: 0.4 }, 163.1);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);

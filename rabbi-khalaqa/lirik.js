@@ -59,3 +59,12 @@ window.LIRIK = [
   { s: 142.1, e: 152.5, ar: c([142.1, 143.2, 147.1, 147.9]), rm: C_RM, ms: C_MS },
   { s: 152.6, e: 161.9, ar: d([152.7, 154.3, 157.4, 159.6]), rm: D_RM, ms: D_MS },
 ];
+
+// Video baharu (VID 381393, hitam-putih) bermula 1.09 s lebih awal daripada rakaman asal
+// yang digunakan untuk transkripsi -> anjak semua masa. Tukar ke 0 jika guna rakaman asal.
+const OFFSET = 1.09;
+window.LIRIK.forEach((c) => {
+  c.s += OFFSET; c.e += OFFSET;
+  c.ar.forEach((w) => (w[1] += OFFSET));
+  if (c.again) c.again.forEach((g) => (g[1] += OFFSET));
+});
