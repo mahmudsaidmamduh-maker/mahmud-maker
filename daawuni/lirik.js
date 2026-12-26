@@ -28,8 +28,8 @@ window.LIRIK = [
     rm: "Daʿūnī daʿūnī unājī ḥabībī",
     ms: "Biarkan aku, biarkan aku bermunajat kepada *kekasihku*" },
   { s: 62.6, e: 84.3,
-    ar: [["وَلَا", 62.9], ["تَهْجُرُونِي", 63.6], ["فَهَجْرِي", 67.8], ["حَرَامْ", 70.5, 1]],
+    ar: [["وَلَا", 62.9], ["تَعْذِلُونِي", 63.6], ["فَعَذْلِي", 67.8], ["حَرَامْ", 70.5, 1]],
     again: [[0, 73.0], [1, 75.2], [2, 78.2], [3, 81.1]],
-    rm: "Wa lā tahjurūnī fa hajrī ḥarām",
-    ms: "Jangan kalian jauhi aku, kerana menjauhiku itu *haram*" },
+    rm: "Wa lā taʿdhilūnī fa ʿadhlī ḥarām",
+    ms: "Jangan kalian cela aku, kerana mencelaku itu *haram*" },
 ];
