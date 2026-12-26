@@ -18,7 +18,7 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", "Amiri", sans-serif; }
       .clip { position: absolute; inset: 0; }
-      #video { width: 1080px; height: 1920px; object-fit: cover; }
+      #video { width: 1080px; height: 1920px; object-fit: cover; transform-origin: 61% 48%; }
 
       #logo { position: absolute; left: 44px; top: 48px; width: 170px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65)); }
 
@@ -36,7 +36,7 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="89.5" data-width="1080" data-height="1920">
-      <!-- assets/video.mp4: video asal dari 0:46, 1080x1920, kontras/warna sedikit ditingkatkan -->
+      <!-- assets/video.mp4: video asal dari 0:46, 1080x1920, nyahbising + CAS sharpen + kontras/warna -->
       <video id="video" class="clip" src="assets/video.mp4" data-start="0" data-duration="88" data-media-start="0" muted playsinline data-track-index="0"></video>
       <!-- audio: asal dari 0:46 + EQ, kompresor, gema studio pendek, -14 LUFS -->
       <audio id="vox" src="assets/audio/vokal-studio.wav" data-start="0" data-duration="88" data-media-start="0" data-fade-out="1.5" data-track-index="2"></audio>
@@ -125,6 +125,14 @@
       });
 
       // outro QR card
+      // Kamera: fokus pada penyanyi utama (solo 0-31 s), kemudian buka kepada semua (kumpulan dari 42 s)
+      tl.set("#video", { scale: 1.04, x: 0, y: 0 }, 0);
+      tl.to("#video", { scale: 1.32, duration: 5, ease: "sine.inOut" }, 0);
+      tl.to("#video", { scale: 1.38, x: -12, duration: 26, ease: "none" }, 5);
+      tl.to("#video", { scale: 1.0, x: 0, duration: 5, ease: "sine.inOut" }, 31);
+      tl.to("#video", { scale: 1.05, duration: 6, ease: "sine.inOut" }, 36);
+      tl.to("#video", { scale: 1.13, x: 20, duration: 20, ease: "sine.inOut" }, 42);
+      tl.to("#video", { scale: 1.03, x: -10, duration: 22, ease: "sine.inOut" }, 62);
       tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 84.6);
       // logo stays in the top-left corner: same spot as during the video
       tl.set("#end-logo", { opacity: 1 }, 84.6);
