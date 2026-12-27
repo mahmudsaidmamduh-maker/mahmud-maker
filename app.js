@@ -15,13 +15,10 @@
     <article>
       <h3>${p.nama}</h3>
       <p class="price">${p.harga}</p>
-      <ul><li>${p.masa} performance</li><li>Full instruments</li><li>6-7 members</li><li>PA System included</li></ul>
+      <p>${p.masa} performance</p>
       <a class="btn" href="#tempah" data-i="${i + 1}" aria-label="Pilih ${p.nama}">Pilih</a>
     </article>`).join('');
   for (const p of PAKEJ) pilihan.add(new Option(`${p.nama} (${p.harga})`));
-
-  document.querySelector('.star').innerHTML = Array.from({ length: 8 }, (_, i) =>
-    `<g transform="rotate(${i * 11.25})"><path d="M-68-68H68V68H-68Z"/>${i % 2 ? '' : '<path d="M-48-48H48V48H-48Z"/>'}</g>`).join('');
 
   const d = new Date();
   $('tarikh').min = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
