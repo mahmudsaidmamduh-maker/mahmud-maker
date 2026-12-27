@@ -12,7 +12,7 @@ try {
   $('#site-about').textContent = site.settings.about;
   if (site.settings.whatsapp) {
     $('#wa').href = waLink(site.settings.whatsapp, 'Assalamualaikum, saya ingin bertanya tentang persembahan qasidah.');
-    $('#wa').textContent = `WhatsApp +${site.settings.whatsapp}`;
+    $('#wa').textContent = `WhatsApp +${site.settings.whatsapp}${site.settings.contact ? ` (${site.settings.contact})` : ''}`;
     $('#wa').hidden = false;
   }
   if (site.settings.pa_system) {

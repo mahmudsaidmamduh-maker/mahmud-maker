@@ -44,7 +44,8 @@ function openDb(file) {
     const set = db.prepare('INSERT INTO settings VALUES (?, ?)');
     set.run('name', 'Firqah Ahmadi');
     set.run('about', 'Kumpulan qasidah dan alunan selawat kontemporari-tradisional untuk majlis anda.');
-    set.run('whatsapp', '601117852021');
+    set.run('whatsapp', '60134167565');
+    set.run('contact', 'Encik Irfan');
     set.run('pa_system', ['4 speaker', '7 mic', '1 mixer', 'Roland HandSonic',
       'Traditional percussion (darbuka / tar frame drum / riq)', '8 mic stand', '2 speaker stand'].join('\n'));
     const add = db.prepare('INSERT INTO packages (name, description, price) VALUES (?, ?, ?)');
@@ -195,6 +196,7 @@ export function createApp({ dbFile, password, trustProxy = false, secureCookie =
       const b = await readJson(req);
       const values = {
         name: text(b.name, 'Nama kumpulan', 80), about: text(b.about, 'Penerangan', 400, false),
+        contact: text(b.contact, 'Nama untuk dihubungi', 80, false),
         pa_system: text(b.pa_system, 'Senarai PA System', 1000, false),
         whatsapp: b.whatsapp ? phone(b.whatsapp, 'Nombor WhatsApp') : '',
       };
