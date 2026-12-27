@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pakej, harga dan tempahan persembahan qasidah.">
+  <title>Kumpulan Qasidah Firqah Ahmadi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1 id="site-name">Kumpulan Qasidah Firqah Ahmadi</h1>
+      <p id="site-about"></p>
+      <a class="btn light" href="#tempah">Tempah tarikh</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="h-harga">
+      <h2 id="h-harga">Pakej dan harga</h2>
+      <div id="packages" class="price-list"><p>Memuatkan…</p></div>
+      <div id="pa" class="notice" hidden>
+        <h3>PA System included</h3>
+        <p>Disediakan dalam semua pakej di atas.</p>
+      </div>
+    </section>
+    <section id="tempah" aria-labelledby="h-tempah">
+      <h2 id="h-tempah">Borang tempahan</h2>
+      <p>Kami akan hubungi anda untuk sahkan tarikh dan harga akhir.</p>
+      <form id="booking">
+        <div class="grid">
+          <label>Nama <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Nombor telefon <input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="012-345 6789"></label>
+          <label>Pakej <select name="package_id" required></select></label>
+          <label>Jenis majlis <input name="event_type" required maxlength="100" placeholder="Contoh: kenduri kahwin"></label>
+          <label>Tarikh majlis <input name="event_date" type="date" required></label>
+          <label>Masa mula (pilihan) <input name="event_time" type="time"></label>
+          <label class="full">Lokasi majlis <input name="location" required maxlength="300"></label>
+          <label class="full">Catatan (pilihan) <textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+        </div>
+        <p class="error" role="alert"></p>
+        <button class="btn">Hantar tempahan</button>
+      </form>
+      <div id="done" class="notice" tabindex="-1" hidden></div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/admin">Log masuk admin</a></footer>
+</body>
+</html>
