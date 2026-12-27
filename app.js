@@ -3,32 +3,22 @@
   // Ubah nombor dan pakej di sini. (Nombor juga ada dalam index.html.)
   const WHATSAPP = '60134167565';
   const PAKEJ = [
-    { nama: 'Package A', harga: 'RM2,600', masa: '2 hours', minit: 120, sesuai: 'Maulid dan haflah qasidah',
-      sebab: 'Masa yang cukup untuk bacaan kitab maulid, burdah dan qasidah penuh.' },
-    { nama: 'Package B', harga: 'RM2,200', masa: '1.5 hours', minit: 90, sesuai: 'Walimatulurus dan resepsi',
-      sebab: 'Mengiringi ketibaan tetamu, perarakan pengantin dan santapan.' },
-    { nama: 'Package C', harga: 'RM1,800', masa: '1 hour', minit: 60, sesuai: 'Majlis rasmi dan korporat',
-      sebab: 'Satu slot persembahan yang mudah dimuatkan dalam atur cara majlis.' },
-    { nama: 'Package Aqiqah', harga: 'RM1,500', masa: '1 hour', minit: 60, sesuai: 'Aqiqah dan cukur jambul',
-      sebab: 'Selawat dan marhaban bersama keluarga untuk meraikan cahaya mata.' },
+    { nama: 'Package Aqiqah', harga: 'RM1,500', masa: '1 hour', cadangan: 'Paling jimat' },
+    { nama: 'Package C', harga: 'RM1,800', masa: '1 hour', cadangan: 'Ringkas dan padat' },
+    { nama: 'Package B', harga: 'RM2,200', masa: '1.5 hours', cadangan: 'Cadangan kami', pilihan: true },
+    { nama: 'Package A', harga: 'RM2,600', masa: '2 hours', cadangan: 'Masa paling panjang' },
   ];
 
   const $ = (id) => document.getElementById(id);
   const pilihan = $('pakej-pilihan');
   document.querySelector('.packs').innerHTML = PAKEJ.map((p, i) => `
-    <article>
-      <div class="top">
-        <h3>${p.nama}</h3>
-        <p class="price">${p.harga}</p>
-        <p>${p.masa} performance</p>
-        <div class="bar"><i style="width:${p.minit / 1.2}%"></i></div>
-      </div>
-      <div class="fit">
-        <p>Dicadangkan untuk</p>
-        <h4>${p.sesuai}</h4>
-        <p>${p.sebab}</p>
-        <a class="btn" href="#tempah" data-i="${i + 1}">Pilih ${p.nama}</a>
-      </div>
+    <article${p.pilihan ? ' class="best"' : ''}>
+      <p class="tag">${p.cadangan}</p>
+      <h3>${p.nama}</h3>
+      <ul><li>${p.masa} performance</li><li>6-7 members</li><li>Full instruments</li><li>PA System included</li></ul>
+      <p class="price">${p.harga}</p>
+      <p>Boleh berunding</p>
+      <a class="btn" href="#tempah" data-i="${i + 1}">Pilih ${p.nama}</a>
     </article>`).join('');
   for (const p of PAKEJ) pilihan.add(new Option(`${p.nama} (${p.harga})`));
 
