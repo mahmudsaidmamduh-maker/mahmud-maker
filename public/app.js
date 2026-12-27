@@ -10,6 +10,11 @@ try {
   site = await api('GET', '/api/site');
   document.title = $('#site-name').textContent = site.settings.name;
   $('#site-about').textContent = site.settings.about;
+  if (site.settings.whatsapp) {
+    $('#wa').href = waLink(site.settings.whatsapp, 'Assalamualaikum, saya ingin bertanya tentang persembahan qasidah.');
+    $('#wa').textContent = `WhatsApp +${site.settings.whatsapp}`;
+    $('#wa').hidden = false;
+  }
   if (site.settings.pa_system) {
     $('#pa').append(butiran(site.settings.pa_system));
     $('#pa').hidden = false;

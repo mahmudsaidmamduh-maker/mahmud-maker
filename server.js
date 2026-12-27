@@ -14,6 +14,7 @@ const STATIC = {
   '/app.js': ['app.js', 'text/javascript'],
   '/admin.js': ['admin.js', 'text/javascript'],
 };
+for (const f of fs.readdirSync(path.join(PUBLIC, 'img'))) STATIC['/img/' + f] = ['img/' + f, 'image/jpeg'];
 const STATUSES = ['baru', 'disahkan', 'selesai', 'batal'];
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -41,9 +42,9 @@ function openDb(file) {
   `);
   if (!db.prepare("SELECT 1 FROM settings WHERE key = 'name'").get()) {
     const set = db.prepare('INSERT INTO settings VALUES (?, ?)');
-    set.run('name', 'Kumpulan Qasidah Firqah Ahmadi');
-    set.run('about', 'Persembahan qasidah dan selawat untuk majlis anda.');
-    set.run('whatsapp', '');
+    set.run('name', 'Firqah Ahmadi');
+    set.run('about', 'Kumpulan qasidah dan alunan selawat kontemporari-tradisional untuk majlis anda.');
+    set.run('whatsapp', '601117852021');
     set.run('pa_system', ['4 speaker', '7 mic', '1 mixer', 'Roland HandSonic',
       'Traditional percussion (darbuka / tar frame drum / riq)', '8 mic stand', '2 speaker stand'].join('\n'));
     const add = db.prepare('INSERT INTO packages (name, description, price) VALUES (?, ?, ?)');
@@ -240,7 +241,7 @@ export function createApp({ dbFile, password, trustProxy = false, secureCookie =
       const file = Object.hasOwn(STATIC, pathname) && STATIC[pathname];
       if (!file || !['GET', 'HEAD'].includes(req.method)) throw new HttpError(404, 'Halaman tidak dijumpai.');
       const body = fs.readFileSync(path.join(PUBLIC, file[0]));
-      res.writeHead(200, { 'Content-Type': file[1] + '; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.writeHead(200, { 'Content-Type': file[1].startsWith('text/') ? file[1] + '; charset=utf-8' : file[1], 'Cache-Control': 'no-cache' });
       res.end(body);
     } catch (e) {
       if (!e.status) console.error(e);
