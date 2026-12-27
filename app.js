@@ -14,8 +14,8 @@
   document.querySelector('.packs').innerHTML = PAKEJ.map((p, i) => `
     <article>
       <h3>${p.nama}</h3>
-      <p class="price">${p.harga}</p>
       <p>${p.masa} performance</p>
+      <p class="price">${p.harga}</p>
       <a class="btn" href="#tempah" data-i="${i + 1}" aria-label="Pilih ${p.nama}">Pilih</a>
     </article>`).join('');
   for (const p of PAKEJ) pilihan.add(new Option(`${p.nama} (${p.harga})`));
