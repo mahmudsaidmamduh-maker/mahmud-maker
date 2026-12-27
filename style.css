@@ -1,7 +1,7 @@
-:root { color-scheme: light; --deep: #0a3323; --green: #14503a; --gold: #ecc987; --ink: #10261c; --soft: #e9f2ed; --line: #c3d3ca; --serif: Amiri, "Times New Roman", serif; }
+:root { color-scheme: light; --deep: #0a3323; --green: #14503a; --gold: #ecc987; --ink: #10261c; --page: #fbf8f1; --soft: #f1eadb; --line: #d8cfba; --serif: Amiri, "Times New Roman", serif; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 17px/1.55 Figtree, system-ui, sans-serif; overflow-x: clip; }
 .defs { position: absolute; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -42,13 +42,14 @@ nav a:not(.btn):hover { text-decoration: underline; }
 .all h3 { font-size: 1.35rem; }
 .all ul { display: flex; flex-wrap: wrap; gap: .4rem 2.5rem; }
 
-#pa { background: var(--gold); }
+#pa { color: #fff; background: radial-gradient(circle at 25% 50%, #1f6a4b, var(--green) 40%, var(--deep)); }
+#pa h2 { color: var(--gold); }
 #pa .split { align-items: center; }
 #pa img { border-radius: 10px; }
 #pa .kit { margin-top: 1.8rem; }
-.kit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; font-size: 1.1rem; font-weight: 600; border-top: 2px solid var(--deep); }
-.kit li { display: flex; align-items: center; min-height: 4.2rem; border-bottom: 1px solid rgb(10 51 35 / .3); }
-.kit b { font: 700 2.6rem/1 var(--serif); width: 3rem; flex: none; color: var(--green); }
+.kit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; font-size: 1.1rem; font-weight: 600; border-top: 2px solid var(--gold); }
+.kit li { display: flex; align-items: center; min-height: 4.2rem; border-bottom: 1px solid rgb(236 201 135 / .35); }
+.kit b { font: 700 2.6rem/1 var(--serif); width: 3rem; flex: none; color: var(--gold); }
 .wide { grid-column: 1 / -1; }
 
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 2.5rem; }
