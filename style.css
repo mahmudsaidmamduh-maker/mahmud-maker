@@ -29,11 +29,12 @@ nav a:not(.btn):hover { text-decoration: underline; }
 .intro p:not(.arab) { font-size: 1.2rem; max-width: 34ch; margin-bottom: 1.8rem; text-wrap: pretty; }
 .arab { font: 400 clamp(1.6rem, 2.8vw, 2.2rem)/1.7 var(--serif); width: fit-content; }
 .text { display: inline-block; padding: .7rem 0; margin-left: 1.25rem; }
-.portrait { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-self: end; padding-top: 2.5rem; animation: rise .8s .12s both; }
+.portrait { align-self: end; margin-top: 2.5rem; animation: rise .8s .12s both; }
 .frame { clip-path: url(#arch); background: var(--gold); padding: 6px 6px 0; }
 .frame img { clip-path: url(#arch); }
-.portrait .frame { background: #fff3d6; }
-.portrait img { aspect-ratio: 726/845; object-fit: cover; object-position: bottom;
+.portrait.frame { background: #fff3d6; }
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; clip-path: url(#arch); }
+.portrait img { clip-path: none; aspect-ratio: 720/923; object-fit: cover; object-position: bottom;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23fff6df' stroke-opacity='.5'%3E%3Cpath d='M13 13h38v38H13zM32 5.1 58.9 32 32 58.9 5.1 32zM0 32h5.1M58.9 32H64M32 0v5.1M32 58.9V64'/%3E%3C/svg%3E") center top, radial-gradient(circle at 50% 52%, #fbe6b4, #d9ab5c 48%, #9c6a26); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
