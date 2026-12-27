@@ -6,7 +6,7 @@ P = "/home/user/mahmud-maker/firqah-akikah-nasri"
 
 grade = re.search(r'data-color-grading="([^"]*)"', open("/home/user/mahmud-maker/firqah-ahmadi/index.html").read()).group(1)
 data = json.load(open(f"{S}/captions_v2.json"))
-GOLD = {"Nasri,", "Firqah", "Ahmadi", "Ahmadi,", "akikah", "best", "lah!", "berbesar", "hati", "Terima", "kasih!"}
+GOLD = {"Nazri,", "Firqah", "Ahmadi", "Ahmadi,", "akikah", "best", "lah!", "berbesar", "hati", "Terima", "kasih!"}
 
 INTRO = 2.6
 EDIT_LEN = 20.10
@@ -130,9 +130,9 @@ page = f'''<!doctype html>
         <img id="intro-bg" src="assets/img/background.png" alt="" />
         <div id="intro-glow"></div>
         <div id="intro-arch"></div>
-        <img id="intro-photo" src="assets/img/couple-portrait.png" alt="Encik Nasri dan isteri" />
+        <img id="intro-photo" src="assets/img/couple-portrait.png" alt="Encik Nazri dan isteri" />
         <div class="ev gold-text">MAJLIS AKIKAH</div>
-        <div class="name gold-text">Encik Nasri &amp; Isteri</div>
+        <div class="name gold-text">Encik Nazri &amp; Isteri</div>
         <div class="rule"></div>
         <div class="title">Testimoni Pelanggan<br />Firqah Al-Ahmadi</div>
       </div>
